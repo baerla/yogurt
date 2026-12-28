@@ -32,12 +32,12 @@ export function TranscriptionControl({state,onStop,summary,waiting,arriving=fals
 export type TranscriptNotice =
   | { kind: 'after-call' }
   | { kind: 'manual-call' }
-  | { kind: 'waiting'; state: 'waiting-model' | 'waiting-recording' }
+  | { kind: 'waiting'; state: 'waiting-model' | 'waiting-recording' | 'waiting-remote' }
   | { kind: 'transcribe'; state: 'manual' | 'stopped' | 'error'; run: () => void; disabled: boolean }
   | { kind: 'upload'; run: () => void }
 
 export function transcriptionNotice(state: TranscriptionState | null | undefined, run: () => void, disabled: boolean): TranscriptNotice | undefined {
-  if (state === 'waiting-model' || state === 'waiting-recording') return { kind: 'waiting', state }
+  if (state === 'waiting-model' || state === 'waiting-recording' || state === 'waiting-remote') return { kind: 'waiting', state }
   // only where the person has to act: with no job state the live transcript is still being finished, or a cut-off one
   // is picked up again at launch, so Yogurt is on it
   if (state === 'manual' || state === 'stopped' || state === 'error') return { kind: 'transcribe', state, run, disabled }
@@ -47,7 +47,7 @@ export function transcriptionNotice(state: TranscriptionState | null | undefined
 export function noteTranscriptNotice(m: { transcriptionState?: TranscriptionState | null; transcriptionPending?: boolean; transcriptionDeferred?: boolean; stopSavePending?: boolean },
   o: { recording: boolean; hasAudio: boolean; hasTranscript: boolean; run: () => void; upload: () => void }): TranscriptNotice | undefined {
   if (o.recording && m.transcriptionDeferred && m.transcriptionPending) return { kind: m.transcriptionState === 'manual' ? 'manual-call' : 'after-call' }
-  if (o.hasAudio && (m.transcriptionPending || !o.hasTranscript) || m.transcriptionState === 'waiting-model' || m.transcriptionState === 'waiting-recording')
+  if (o.hasAudio && (m.transcriptionPending || !o.hasTranscript) || m.transcriptionState === 'waiting-model' || m.transcriptionState === 'waiting-recording' || m.transcriptionState === 'waiting-remote')
     return transcriptionNotice(m.transcriptionState, o.run, o.recording || !!m.stopSavePending)
   if (!o.hasAudio && m.transcriptionState === 'error') return { kind: 'upload', run: o.upload }
 }

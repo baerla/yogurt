@@ -39,7 +39,7 @@ export function isGarbled(text: string): boolean {
 /** Noise tags and silence guesses whisper writes when nothing was said */
 const NOISE = /^[[(♪*].*[\])♪*]$|^[♪\s.]+$/
 
-type Heard = { start: number; end: number; text: string; avg_logprob?: number; no_speech_prob?: number; words?: Array<{ word: string; start: number; end: number }> }
+export type Heard = { start: number; end: number; text: string; avg_logprob?: number; no_speech_prob?: number; words?: Array<{ word: string; start: number; end: number }> }
 type Verbose = { detected_language?: string; language?: string; detected_language_probability?: number; segments?: Heard[] }
 
 /** how a segment starts when it carries on the one before: a letter or digit, or what closes a word or a clause */
@@ -178,7 +178,7 @@ async function post(t: Target, samples: Float32Array, fields: Record<string, str
 }
 
 /** a server's segments as lines on meeting time, less what was never said (noise tags, the prompt read back, stock lines over a faint sound) */
-function linesOf(c: Chunk, segments: Heard[], prompt: string): Line[] {
+export function linesOf(c: Chunk, segments: Heard[], prompt: string): Line[] {
   // under 300 ms of clearly loud audio: a faint sound, where whisper's stock lines are made up
   const faint = c.clearMs !== undefined && c.clearMs < MIN_CLEAR_MS
   const lines: Line[] = []

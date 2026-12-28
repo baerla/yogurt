@@ -27,6 +27,10 @@ const api: YogurtApi = {
     remove: id => ipcRenderer.invoke('models:remove', id),
     download: id => ipcRenderer.invoke('models:download', id),
   },
+  remoteAsr: {
+    state: () => ipcRenderer.invoke('remote-asr:state'),
+    save: choice => ipcRenderer.invoke('remote-asr:save', choice),
+  },
   notesAi: {
     state: () => ipcRenderer.invoke('notes-ai:state'),
     models: (url, key) => ipcRenderer.invoke('notes-ai:models', url, key),

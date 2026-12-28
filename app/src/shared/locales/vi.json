@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Phỏng vấn người dùng hoặc kiểm tra tính dễ dùng, để hiểu mọi người làm việc thế nào và cần gì. Không phải bán hàng hay tuyển dụng.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Cả nhóm lên kế hoạch cho dự án hoặc sprint: mục tiêu, phạm vi, tiến độ và rủi ro.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Cả nhóm nhìn lại việc đã xong: điều gì tốt, điều gì chưa tốt và cần thay đổi gì.",
-  "Use words or phrases of up to {limit} characters.": "Dùng từ hoặc cụm từ dài tối đa {limit} ký tự."
+  "Use words or phrases of up to {limit} characters.": "Dùng từ hoặc cụm từ dài tối đa {limit} ký tự.",
+  "Enter a model.": "Nhập một mô hình.",
+  "Local fallback": "Dự phòng trên máy",
+  "Meeting audio, names and custom words go to this address.": "Âm thanh cuộc họp, tên và từ tùy chỉnh được gửi đến địa chỉ này.",
+  "Meeting audio, names and custom words go to {address}.": "Âm thanh cuộc họp, tên và từ tùy chỉnh được gửi đến {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "API chép lời từ xa trả về nội dung mà Yogurt không đọc được: {reason}",
+  "The remote transcription API can’t be reached.": "Không kết nối được với API chép lời từ xa.",
+  "The remote transcription API rejected the key.": "API chép lời từ xa đã từ chối khóa.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Địa chỉ này không được mã hóa: âm thanh và khóa của bạn có thể bị đọc trên đường truyền.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Chép lời bằng máy chủ nhận dạng giọng nói của bạn, qua API kiểu OpenAI.",
+  "Transcription": "Chép lời",
+  "Use a remote transcription API": "Dùng API chép lời từ xa",
+  "Waiting for the remote transcription API": "Đang chờ API chép lời từ xa",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Khi không kết nối được hoặc API không trả lời, máy Mac này sẽ chép lời.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Khi không kết nối được hoặc API không trả lời, máy tính này sẽ chép lời.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt không thể thay đổi cài đặt chép lời."
 }

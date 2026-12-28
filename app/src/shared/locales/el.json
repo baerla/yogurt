@@ -1384,5 +1384,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Συνέντευξη χρήστη ή δοκιμή ευχρηστίας, για να μάθετε πώς δουλεύουν οι άνθρωποι και τι χρειάζονται. Όχι πώληση ή πρόσληψη.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Μια ομάδα σχεδιάζει ένα έργο ή σπριντ: στόχοι, εύρος, χρονοδιάγραμμα και κίνδυνοι.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Μια ομάδα κοιτάζει πίσω σε ολοκληρωμένη δουλειά: τι πήγε καλά, τι όχι και τι να αλλάξει.",
-  "Use words or phrases of up to {limit} characters.": "Χρησιμοποιήστε λέξεις ή φράσεις έως {limit} χαρακτήρες."
+  "Use words or phrases of up to {limit} characters.": "Χρησιμοποιήστε λέξεις ή φράσεις έως {limit} χαρακτήρες.",
+  "Enter a model.": "Εισαγάγετε ένα μοντέλο.",
+  "Local fallback": "Τοπική εφεδρεία",
+  "Meeting audio, names and custom words go to this address.": "Ο ήχος των συσκέψεων, τα ονόματα και οι προσαρμοσμένες λέξεις στέλνονται σε αυτή τη διεύθυνση.",
+  "Meeting audio, names and custom words go to {address}.": "Ο ήχος των συσκέψεων, τα ονόματα και οι προσαρμοσμένες λέξεις στέλνονται στο {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Το απομακρυσμένο API μεταγραφής απάντησε κάτι που το Yogurt δεν μπορεί να διαβάσει: {reason}",
+  "The remote transcription API can’t be reached.": "Δεν είναι δυνατή η σύνδεση με το απομακρυσμένο API μεταγραφής.",
+  "The remote transcription API rejected the key.": "Το απομακρυσμένο API μεταγραφής απέρριψε το κλειδί.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Η διεύθυνση δεν είναι κρυπτογραφημένη: ο ήχος και το κλειδί σας μπορούν να διαβαστούν στη διαδρομή.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Μεταγράφει με τον δικό σας διακομιστή αναγνώρισης ομιλίας, μέσω API τύπου OpenAI.",
+  "Transcription": "Μεταγραφή",
+  "Use a remote transcription API": "Χρήση απομακρυσμένου API μεταγραφής",
+  "Waiting for the remote transcription API": "Αναμονή για το απομακρυσμένο API μεταγραφής",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Όταν το API δεν είναι προσβάσιμο ή δεν απαντά, μεταγράφει αυτό το Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Όταν το API δεν είναι προσβάσιμο ή δεν απαντά, μεταγράφει αυτός ο υπολογιστής.",
+  "Yogurt couldn’t change the transcription settings.": "Το Yogurt δεν μπόρεσε να αλλάξει τις ρυθμίσεις μεταγραφής."
 }

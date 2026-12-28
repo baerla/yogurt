@@ -16,10 +16,22 @@ export function createSavedTranscriptions(d: {
   changed: (id: string,replaced?:boolean) => void; summarize: (id: string) => void
   /** a recording's transcript is whole (new, or put in place of the old one): whether or not a summary follows */
   transcribed?: (id: string) => void
+  /** the Remote Transcription API, without the local fallback, is failing: ms until the next try (Infinity: not until Settings change) */
+  remoteWait?: () => number | undefined
 }) {
   let running: { id:string; abort:AbortController; stopped:boolean; settled:Promise<void> } | undefined
   const resuming = new Set<string>()
   let draining=false, quitting=false
+  let retry: NodeJS.Timeout | undefined
+  /** true: the meeting waits for the remote API, and is tried again by itself */
+  const waits=(id:string)=>{
+    const wait=d.remoteWait?.()
+    if(!wait)return false
+    set(id,'waiting-remote')
+    clearTimeout(retry)
+    if(Number.isFinite(wait)){retry=setTimeout(()=>void pump(),wait+100);retry.unref?.()}
+    return true
+  }
   const set=(id:string,state:TranscriptionState)=>{if(d.store.meeting(id)){d.store.updateMeeting(id,{transcriptionState:state});d.changed(id)}}
   const stopped=(id:string)=>{if(d.store.meeting(id)?.transcriptionAgain){d.store.cancelTranscriptionReplacement(id);d.draft?.(id);d.changed(id)}else set(id,'stopped')}
   const pump=async()=>{
@@ -45,6 +57,7 @@ export function createSavedTranscriptions(d: {
         if(resuming.has(id)||d.live?.(id)){heldByLive=true;continue}
         if(d.recording()){set(id,'waiting-recording');continue}
         if(!d.ready()){set(id,'waiting-model');continue}
+        if(waits(id))continue
         let settle!: () => void
         const settled = new Promise<void>(resolve => { settle = resolve })
         const job={id,abort:new AbortController(),stopped:false,settled};running=job;set(id,'transcribing')
@@ -59,6 +72,12 @@ export function createSavedTranscriptions(d: {
           const complete=await d.transcribe(id,tracks,{signal:job.abort.signal,fromMs,...(language!==undefined?{language}:{}),...(meeting.transcriptionAgain?{save:segs=>{d.store.addTranscriptionDraft(id,segs);d.draft?.(id)}}:{})})
           if(!d.store.meeting(id)||d.store.meeting(id)?.trashedAt!=null)continue
           if(job.abort.signal.aborted){if(job.stopped)stopped(id);else set(id,d.recording()?'waiting-recording':'queued');continue}
+          if(!complete&&d.remoteWait?.()!==undefined){
+            // a second reading starts over: its draft would keep a hole where the API failed
+            if(meeting.transcriptionAgain){d.store.beginTranscriptionReplacement(id);d.draft?.(id)}
+            if(!waits(id))set(id,'queued')
+            continue
+          }
           if(!complete)throw new Error('Saved transcription incomplete')
           if(meeting.transcriptionAgain&&!d.store.transcriptionDraft(id).some(line=>!line.hidden&&line.text.trim())){d.store.cancelTranscriptionReplacement(id);d.changed(id);continue}
           if(meeting.transcriptionAgain)d.store.commitTranscriptionDraft(id)
@@ -102,7 +121,7 @@ export function createSavedTranscriptions(d: {
       return { settled: job?.settled ?? Promise.resolve(), release() { resuming.delete(id); void pump() } }
     },
     pause(){running?.abort.abort()},
-    shutdown(){quitting=true;running?.abort.abort()},
+    shutdown(){quitting=true;clearTimeout(retry);running?.abort.abort()},
     resume(){quitting=false;void pump()},
     pump,
     owns:(id:string)=>running?.id===id,

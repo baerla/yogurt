@@ -1407,5 +1407,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Un interviu cu un utilizator sau un test de utilizabilitate, pentru a afla cum lucrează oamenii și de ce au nevoie. Nu vânzare sau angajare.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "O echipă planifică un proiect sau un sprint: obiective, amploare, calendar și riscuri.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "O echipă privește înapoi la munca încheiată: ce a mers bine, ce nu și ce trebuie schimbat.",
-  "Use words or phrases of up to {limit} characters.": "Folosește cuvinte sau expresii de cel mult {limit} caractere."
+  "Use words or phrases of up to {limit} characters.": "Folosește cuvinte sau expresii de cel mult {limit} caractere.",
+  "Enter a model.": "Introdu un model.",
+  "Local fallback": "Variantă locală de rezervă",
+  "Meeting audio, names and custom words go to this address.": "Sunetul întâlnirilor, numele și cuvintele personalizate sunt trimise la această adresă.",
+  "Meeting audio, names and custom words go to {address}.": "Sunetul întâlnirilor, numele și cuvintele personalizate sunt trimise la {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "API-ul de transcriere la distanță a răspuns cu ceva ce Yogurt nu poate citi: {reason}",
+  "The remote transcription API can’t be reached.": "API-ul de transcriere la distanță nu poate fi contactat.",
+  "The remote transcription API rejected the key.": "API-ul de transcriere la distanță a respins cheia.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Adresa nu este criptată: sunetul și cheia ta pot fi citite pe drum.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transcrie cu propriul tău server de recunoaștere vocală, printr-un API în stil OpenAI.",
+  "Transcription": "Transcriere",
+  "Use a remote transcription API": "Folosește un API de transcriere la distanță",
+  "Waiting for the remote transcription API": "Se așteaptă API-ul de transcriere la distanță",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Când API-ul nu poate fi contactat sau nu răspunde, transcrie acest Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Când API-ul nu poate fi contactat sau nu răspunde, transcrie acest PC.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt nu a putut modifica setările de transcriere."
 }

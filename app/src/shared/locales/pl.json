@@ -1441,5 +1441,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Wywiad z użytkownikiem lub test użyteczności: jak ludzie pracują i czego potrzebują. Nie sprzedaż ani rekrutacja.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Zespół planuje projekt lub sprint: cele, zakres, harmonogram i ryzyka.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Zespół podsumowuje skończoną pracę: co poszło dobrze, co nie i co zmienić.",
-  "Use words or phrases of up to {limit} characters.": "Użyj słów lub fraz do {limit} znaków."
+  "Use words or phrases of up to {limit} characters.": "Użyj słów lub fraz do {limit} znaków.",
+  "Enter a model.": "Wpisz model.",
+  "Local fallback": "Lokalne zastępstwo",
+  "Meeting audio, names and custom words go to this address.": "Dźwięk spotkań, imiona i własne słowa są wysyłane na ten adres.",
+  "Meeting audio, names and custom words go to {address}.": "Dźwięk spotkań, imiona i własne słowa są wysyłane do {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Zdalne API transkrypcji odpowiedziało czymś, czego Yogurt nie potrafi odczytać: {reason}",
+  "The remote transcription API can’t be reached.": "Nie można połączyć się ze zdalnym API transkrypcji.",
+  "The remote transcription API rejected the key.": "Zdalne API transkrypcji odrzuciło klucz.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Ten adres nie jest szyfrowany: dźwięk i klucz można odczytać po drodze.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transkrybuje za pomocą twojego serwera mowy na tekst przez API w stylu OpenAI.",
+  "Transcription": "Transkrypcja",
+  "Use a remote transcription API": "Użyj zdalnego API transkrypcji",
+  "Waiting for the remote transcription API": "Oczekiwanie na zdalne API transkrypcji",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Gdy API jest niedostępne lub nie odpowiada, transkrybuje ten Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Gdy API jest niedostępne lub nie odpowiada, transkrybuje ten komputer.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt nie mógł zmienić ustawień transkrypcji."
 }

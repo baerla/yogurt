@@ -13,7 +13,7 @@ export const sections = {
   connections: { label: () => t('Permissions & connections'), icon: Link, synonyms: () => [t('Microphone'), t('Call audio'), t('Names from your calls'), t('Calendars'), t('AI apps'), 'iPhone'] },
   import: { label: () => t('Import'), icon: Upload, synonyms: () => ['Granola', t('Account'), 'CSV', t('API key')] },
   // the AIs by name too, so searching for one finds where to pick it ('Claude Code' and the rest are never translated)
-  models: { label: () => t('Models'), icon: AiChip, synonyms: () => [t('AI model'), 'Claude Code', 'Codex', 'Ollama', 'LM Studio'] },
+  models: { label: () => t('Models'), icon: AiChip, synonyms: () => [t('AI model'), 'Claude Code', 'Codex', 'Ollama', 'LM Studio', t('Transcription'), t('Use a remote transcription API')] },
   storage: { label: () => t('Storage & backup'), icon: Download, synonyms: () => [t('Backup')] },
   // things still being worked on, each a switch (shared/beta.ts)
   beta: { label: () => t('Beta'), icon: FlaskConical, synonyms: () => BETA_FEATURES.map(f => t(f.title)) },

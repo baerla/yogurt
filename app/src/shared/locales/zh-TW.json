@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "使用者訪談或易用性測試，了解人們如何工作、需要什麼。不包括銷售或招募。",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "團隊規劃專案或衝刺：目標、範圍、時程和風險。",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "團隊回顧已完成的工作：哪些順利、哪些不順利、要改變什麼。",
-  "Use words or phrases of up to {limit} characters.": "請使用不超過 {limit} 個字元的詞語或片語。"
+  "Use words or phrases of up to {limit} characters.": "請使用不超過 {limit} 個字元的詞語或片語。",
+  "Enter a model.": "請輸入模型。",
+  "Local fallback": "本機備援",
+  "Meeting audio, names and custom words go to this address.": "會議音訊、姓名和自訂詞彙會傳送到此位址。",
+  "Meeting audio, names and custom words go to {address}.": "會議音訊、姓名和自訂詞彙會傳送到 {address}。",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "遠端轉錄 API 的回覆 Yogurt 無法讀取：{reason}",
+  "The remote transcription API can’t be reached.": "無法連線到遠端轉錄 API。",
+  "The remote transcription API rejected the key.": "遠端轉錄 API 拒絕了金鑰。",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "此位址未加密：音訊和金鑰可能在傳輸途中遭到讀取。",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "透過 OpenAI 風格的 API，使用您自己的語音轉文字伺服器轉錄。",
+  "Transcription": "轉錄",
+  "Use a remote transcription API": "使用遠端轉錄 API",
+  "Waiting for the remote transcription API": "正在等待遠端轉錄 API",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "當 API 無法連線或沒有回應時，由這台 Mac 轉錄。",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "當 API 無法連線或沒有回應時，由這台電腦轉錄。",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt 無法變更轉錄設定。"
 }

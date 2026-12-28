@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "사람들이 일하는 방식과 필요한 점을 알아보는 사용자 인터뷰나 사용성 테스트. 판매나 채용은 제외합니다.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "팀이 프로젝트나 스프린트를 계획합니다. 목표, 범위, 일정, 위험.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "팀이 끝난 일을 돌아봅니다. 잘된 점, 아쉬운 점, 바꿀 점.",
-  "Use words or phrases of up to {limit} characters.": "{limit}자 이내의 단어나 구를 사용하세요."
+  "Use words or phrases of up to {limit} characters.": "{limit}자 이내의 단어나 구를 사용하세요.",
+  "Enter a model.": "모델을 입력하세요.",
+  "Local fallback": "로컬 대체",
+  "Meeting audio, names and custom words go to this address.": "회의 오디오, 이름, 사용자 단어가 이 주소로 전송됩니다.",
+  "Meeting audio, names and custom words go to {address}.": "회의 오디오, 이름, 사용자 단어가 {address}(으)로 전송됩니다.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "원격 받아쓰기 API가 Yogurt에서 읽을 수 없는 응답을 보냈습니다: {reason}",
+  "The remote transcription API can’t be reached.": "원격 받아쓰기 API에 연결할 수 없습니다.",
+  "The remote transcription API rejected the key.": "원격 받아쓰기 API가 키를 거부했습니다.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "이 주소는 암호화되지 않았습니다. 전송 중에 오디오와 키를 읽을 수 있습니다.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "OpenAI 방식 API를 통해 직접 운영하는 음성 인식 서버로 받아씁니다.",
+  "Transcription": "받아쓰기",
+  "Use a remote transcription API": "원격 받아쓰기 API 사용",
+  "Waiting for the remote transcription API": "원격 받아쓰기 API를 기다리는 중",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "API에 연결할 수 없거나 응답이 없으면 이 Mac이 대신 받아씁니다.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "API에 연결할 수 없거나 응답이 없으면 이 PC가 대신 받아씁니다.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt에서 받아쓰기 설정을 변경하지 못했습니다."
 }

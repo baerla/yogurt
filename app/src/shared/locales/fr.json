@@ -1399,5 +1399,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Un entretien utilisateur ou un test d’utilisabilité, pour savoir comment les gens travaillent et ce qu’il leur faut. Ni vente ni recrutement.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Une équipe prépare un projet ou un sprint : objectifs, périmètre, calendrier et risques.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Une équipe revient sur un travail terminé : ce qui a bien marché, moins bien, et ce qu’il faut changer.",
-  "Use words or phrases of up to {limit} characters.": "Utilisez des mots ou expressions de {limit} caractères maximum."
+  "Use words or phrases of up to {limit} characters.": "Utilisez des mots ou expressions de {limit} caractères maximum.",
+  "Enter a model.": "Saisissez un modèle.",
+  "Local fallback": "Solution de secours locale",
+  "Meeting audio, names and custom words go to this address.": "L’audio des réunions, les noms et les mots personnalisés sont envoyés à cette adresse.",
+  "Meeting audio, names and custom words go to {address}.": "L’audio des réunions, les noms et les mots personnalisés sont envoyés à {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "L’API de transcription distante a renvoyé une réponse que Yogurt ne peut pas lire : {reason}",
+  "The remote transcription API can’t be reached.": "L’API de transcription distante est injoignable.",
+  "The remote transcription API rejected the key.": "L’API de transcription distante a refusé la clé.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Cette adresse n’est pas chiffrée : l’audio et votre clé peuvent être lus en chemin.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transcrit avec votre propre serveur de reconnaissance vocale, via une API de type OpenAI.",
+  "Transcription": "Transcription",
+  "Use a remote transcription API": "Utiliser une API de transcription distante",
+  "Waiting for the remote transcription API": "En attente de l’API de transcription distante",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Quand l’API est injoignable ou ne répond pas, ce Mac transcrit à sa place.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Quand l’API est injoignable ou ne répond pas, ce PC transcrit à sa place.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt n’a pas pu modifier les réglages de transcription."
 }

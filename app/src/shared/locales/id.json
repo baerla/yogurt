@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Wawancara pengguna atau uji kegunaan untuk memahami cara orang bekerja dan kebutuhannya. Bukan penjualan atau perekrutan.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Tim merencanakan proyek atau sprint: tujuan, cakupan, jadwal, dan risiko.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Tim meninjau pekerjaan yang sudah selesai: apa yang berjalan baik, apa yang tidak, dan apa yang perlu diubah.",
-  "Use words or phrases of up to {limit} characters.": "Gunakan kata atau frasa hingga {limit} karakter."
+  "Use words or phrases of up to {limit} characters.": "Gunakan kata atau frasa hingga {limit} karakter.",
+  "Enter a model.": "Masukkan model.",
+  "Local fallback": "Cadangan lokal",
+  "Meeting audio, names and custom words go to this address.": "Audio rapat, nama, dan kata khusus dikirim ke alamat ini.",
+  "Meeting audio, names and custom words go to {address}.": "Audio rapat, nama, dan kata khusus dikirim ke {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "API transkripsi jarak jauh menjawab sesuatu yang tidak bisa dibaca Yogurt: {reason}",
+  "The remote transcription API can’t be reached.": "API transkripsi jarak jauh tidak dapat dijangkau.",
+  "The remote transcription API rejected the key.": "API transkripsi jarak jauh menolak kunci.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Alamat ini tidak terenkripsi: audio dan kunci Anda bisa dibaca di perjalanan.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Mentranskripsi dengan server ucapan-ke-teks Anda sendiri, melalui API bergaya OpenAI.",
+  "Transcription": "Transkripsi",
+  "Use a remote transcription API": "Gunakan API transkripsi jarak jauh",
+  "Waiting for the remote transcription API": "Menunggu API transkripsi jarak jauh",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Saat API tidak dapat dijangkau atau tidak menjawab, Mac ini yang mentranskripsi.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Saat API tidak dapat dijangkau atau tidak menjawab, PC ini yang mentranskripsi.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt tidak dapat mengubah pengaturan transkripsi."
 }
