@@ -175,9 +175,12 @@ let dictationDeps: Pick<Parameters<typeof hookTranscription>[0], 'modelPath' | '
  */
 export async function readDictation(samples: Float32Array, o: { signal?: AbortSignal; words: string[]
   /** for the pill's live words: only with a server that is up and no meeting on it, one greedy pass, nothing started or restarted for it */
-  quick?: boolean }): Promise<string> {
+  quick?: boolean
+  /** told what read the words, for the log: locally or remotely, the engine and the model */
+  used?: (by: string) => void }): Promise<string> {
   const p = dictationDeps
   const remote = p?.remote?.config()
+  let fellBack = ''
   // the remote transcription API, where it is on: no live words from it; the local fallback only when it fails
   if (remote) {
     if (o.quick) return ''
@@ -187,14 +190,16 @@ export async function readDictation(samples: Float32Array, o: { signal?: AbortSi
       try {
         const answer = await askRemote(remote, samples, { language: whisperLanguage(spokenNow()), prompt, signal: o.signal, timeoutMs: REMOTE_DICTATION_MS })
         health.ok()
+        o.used?.(`remotely: transcription API, model ${remote.model}`)
         return linesOf({ track: 'me', startMs: 0, samples }, answer.segments, prompt).map((l) => l.text.trim()).filter(Boolean).join(' ')
       } catch (e) {
         o.signal?.throwIfAborted()
         health.failed(e)
         if (!remote.fallback) throw e
+        fellBack = ', after the remote API failed'
         console.warn(`dictation: the remote transcription API failed, this computer reads it: ${e instanceof Error ? e.message : String(e)}`)
       }
-    }
+    } else fellBack = ', the remote API is not being tried for now'
   }
   if (isFake()) return (await import('./fake')).fakeDictation(samples, o.quick)
   const model = p?.modelPath()
@@ -210,6 +215,9 @@ export async function readDictation(samples: Float32Array, o: { signal?: AbortSi
   if (o.quick && meeting) return ''
   const borrow = (slot: Slot, make: () => WhisperServer) => (meeting && servers.get(slot)?.srv) || make()
   const recover = (srv: WhisperServer) => meeting || o.quick ? async () => false : (reason: 'gone' | 'timeout', used?: string) => recoverer(srv)(reason, used)
+  // the model of the server in that slot: a borrowed one may have moved to another model than the one picked
+  const readLocally = (engine: string, slot: Slot, picked: string) =>
+    o.used?.(`locally: ${engine}, model ${basename(servers.get(slot)?.key.split('|')[0] ?? picked)}${fellBack}`)
   try {
     if (pk && (!told || parakeetCovers(told))) {
       const srv = borrow('parakeet', () => serverFor(pk.model, pidBeside('parakeet-server.pid'), p.server, { slot: 'parakeet' }))
@@ -220,13 +228,18 @@ export async function readDictation(samples: Float32Array, o: { signal?: AbortSi
       if (o.quick) return r.flagged ? '' : r.said || r.text
       // Multi-language and it sounds like a language Parakeet doesn't know: whisper reads it
       // silence or a word or two says nothing about the language: whisper (a much bigger model) isn't started for it
-      if (!(r.flagged && !told && r.text.trim().split(/\s+/).length > 3)) return r.said || r.text
+      if (!(r.flagged && !told && r.text.trim().split(/\s+/).length > 3)) {
+        readLocally('Parakeet', 'parakeet', pk.model)
+        return r.said || r.text
+      }
     }
     const srv = borrow('whisper', () => serverFor(model, p.pidFile, p.server))
     const read = createTranscriber({ url: () => srv.url(), recover: recover(srv), signal: o.signal,
       prompt: () => whisperPrompt({ title: '', names: [], companies: [], jargon: o.words }), language: () => told })
     if (o.quick && !srv.ready) return ''
-    return (await read({ track: 'me', startMs: 0, samples }, { partial: o.quick })).map((l) => l.text.trim()).filter(Boolean).join(' ')
+    const lines = await read({ track: 'me', startMs: 0, samples }, { partial: o.quick })
+    readLocally('whisper', 'whisper', model)
+    return lines.map((l) => l.text.trim()).filter(Boolean).join(' ')
   } finally { armServerIdle() }
 }
 

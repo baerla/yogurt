@@ -34,8 +34,8 @@ const SPOKE_FOR = 16000 * 0.2
  */
 export function createDictation(d: {
   hasSpeech(samples: Float32Array, signal: AbortSignal): Promise<boolean>
-  /** Reads the final 16 kHz mono recording. */
-  read(samples: Float32Array, signal: AbortSignal): Promise<string>
+  /** Reads the final 16 kHz mono recording; `used` is told what read it, for the log. */
+  read(samples: Float32Array, signal: AbortSignal, used: (by: string) => void): Promise<string>
   /** the person's own words, spelled as typed (Settings → Language) */
   words(): string[]
   dictionary?(): DictionaryEntry[]
@@ -64,6 +64,8 @@ export function createDictation(d: {
     cueAt?: number; startCueRequestedAt?: number
     floor: number[]; speech: SpeechAnchor; abort: AbortController
     escapeAt: number; finishing: boolean
+    /** what read the words (locally or remotely, engine and model), for the log */
+    by?: string
     /** when the next take started while this one was still being read */
     replacedAt?: number
     /** its start cue came back through the microphone: the cue is muted in a password field, so it didn't start in one */
@@ -97,7 +99,7 @@ export function createDictation(d: {
     const speech = await d.hasSpeech(onset === undefined ? samples : outsidePurr(samples, onset), r.abort.signal)
     if (!speech || r.abort.signal.aborted) return ''
     if (onset !== undefined) duckPurr(samples, onset)
-    return d.read(samples, r.abort.signal)
+    return d.read(samples, r.abort.signal, (by) => { r.by = by })
   }
   const listening = (r: Run): DictationView => ({ state: 'listening', ...(r.words === undefined ? {} : { words: r.words, held: r.held, ...(r.paused ? { paused: true } : {}) }) })
   /**
@@ -197,6 +199,7 @@ export function createDictation(d: {
     if (typed !== 'secure' && keepable) keep(text, ms)
     // where a slow dictation's time went (a summary being written alongside made it lag, 12-07): numbers only
     console.info(`DICTATION took ${ms} ms of audio: read ${deliverFrom - readFrom} ms, delivered in ${deliveredIn} ms (${typed})`
+      + (r.by ? `, read ${r.by}` : '')
       + (r.quickReads ? `, ${r.quickReads} quick readings for the pill (slowest ${r.quickSlowest} ms)` : ''))
   }
 
