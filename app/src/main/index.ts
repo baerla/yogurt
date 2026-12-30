@@ -141,6 +141,7 @@ import { deleteRecording } from './deleteRecording'
 import { lastRecordedAt, AUDIO_SCHEME, audioExts, createAudioHandler, playbackFile, trackFile, hasRecordedAudio, type AudioExt } from './audio'
 import { helperDecode, wavDecode } from './asr/backfill'
 import { finishQuit, hookUpdates, isPreviewBuild, updatesOn } from './updates'
+import { UPDATES_ENABLED } from '../shared/features'
 import { companionDeviceName } from './companion/deviceName'
 import { createCompanion, type Companion } from './companion'
 import { askSources } from './companion/handlers'
@@ -1955,7 +1956,7 @@ app.whenReady().then(() => {
   startDetection(() => calendarLinks?.invalidate(), mics, settingsFile)
   void setup.start()
   // new versions from GitHub Releases, downloaded in the background and installed on quit
-  const updatesAvailable = updatesOn({ packaged: app.isPackaged, fake: isFake(), profile: !!process.env.YOGURT_USER_DATA, platform: process.platform, appImage: !!process.env.APPIMAGE,
+  const updatesAvailable = UPDATES_ENABLED && updatesOn({ packaged: app.isPackaged, fake: isFake(), profile: !!process.env.YOGURT_USER_DATA, platform: process.platform, appImage: !!process.env.APPIMAGE,
     feed: app.isPackaged && existsSync(join(process.resourcesPath, 'app-update.yml')),
     preview: app.isPackaged && isPreviewBuild((() => { try { return readFileSync(join(app.getAppPath(), 'package.json'), 'utf8') } catch { return '' } })()) })
   hookUpdates({ file: join(userDataDir(), 'settings.json'), available: updatesAvailable, recording: () => !!activeMeeting(), quiet: () => !!quietStart?.quiet(),
