@@ -171,8 +171,9 @@ jobs:
 
   # Windows and Linux: the preview build and its checks, with the files installed copies update from
   other:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: plan
-    if: needs.plan.outputs.build == 'true'
     uses: ./.github/workflows/preview.yml
     with:
       ref: ${{ needs.plan.outputs.ref }}
@@ -182,9 +183,9 @@ jobs:
       contents: read
       id-token: write
 
-  # only a pushed tag publishes, and only once all three built; a run by hand never does
+  # only a pushed tag publishes, and only once the Mac built; a run by hand never does
   publish:
-    needs: [plan, build, other]
+    needs: [plan, build]
     if: github.event_name == 'push' && github.ref_type == 'tag' && needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -197,22 +198,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -la files
-          # the website's copies are there and identical, and installed copies keep updating from the plain names
-          cd files
-          for f in Yogurt-windows-x64.exe Yogurt-windows-x64-setup.exe latest.yml Yogurt-linux-x86_64.AppImage Yogurt-linux-x86_64-setup.AppImage latest-linux.yml; do
-            [ -f "$f" ] || { echo "::error::$f is missing"; exit 1; }
-          done
-          cmp Yogurt-windows-x64.exe Yogurt-windows-x64-setup.exe
-          cmp Yogurt-linux-x86_64.AppImage Yogurt-linux-x86_64-setup.AppImage
-          grep -q 'Yogurt-windows-x64\.exe' latest.yml && grep -q 'Yogurt-linux-x86_64\.AppImage' latest-linux.yml || { echo "::error::latest*.yml lost the installer"; exit 1; }
-          if grep -q -- '-setup\.' latest*.yml; then echo "::error::latest*.yml must not name the website's copies"; exit 1; fi
-          cd ..
           gh release create "${{ github.ref_name }}" files/* --repo "${{ github.repository }}" --title "Yogurt ${GITHUB_REF_NAME#v}" --generate-notes --latest
 
   # a draft with a Mac built by hand gets the Windows and Linux files; it stays a draft
   draft:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: [plan, other]
-    if: github.event_name == 'workflow_dispatch' && inputs.draft != '' && needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -248,10 +240,9 @@ jobs:
   # GITHUB_TOKEN starts no other workflow. It also runs when a tag finds its release already published from a draft.
   # A job of its own after publishing: a Store failure never holds up or undoes the GitHub release.
   store:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: [plan, publish]
-    if: >-
-      always() && github.event_name == 'push' && github.ref_type == 'tag' &&
-      (needs.publish.result == 'success' || (needs.plan.result == 'success' && needs.plan.outputs.build == 'false'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

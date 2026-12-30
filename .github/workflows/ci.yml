@@ -72,6 +72,8 @@ jobs:
           if-no-files-found: ignore
 
   other:
+    # off on this branch: no Windows or Linux builds
+    if: false
     # Windows and Linux: the app builds, its tests pass and it starts (fake mode) with the Mac-only features hidden
     strategy:
       fail-fast: false

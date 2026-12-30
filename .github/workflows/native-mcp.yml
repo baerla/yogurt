@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   linux:
+    # off on this branch: no Windows or Linux builds
+    if: false
     # the oldest supported glibc (Ubuntu 22.04)
     runs-on: ubuntu-22.04
     timeout-minutes: 20
@@ -44,6 +46,8 @@ jobs:
           path: app/native/yogurt-mcp-relay/target/release/yogurt-mcp
 
   windows:
+    # off on this branch: no Windows or Linux builds
+    if: false
     runs-on: windows-latest
     timeout-minutes: 20
     defaults:

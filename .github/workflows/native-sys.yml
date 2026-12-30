@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   lock:
+    # off on this branch: no Windows or Linux builds
+    if: false
     # every crate version at least 14 days old and not yanked
     runs-on: ubuntu-24.04
     steps:
@@ -44,6 +46,8 @@ jobs:
           path: app/native/yogurt-system/Cargo.lock
 
   linux:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: lock
     # the oldest supported glibc (Ubuntu 22.04)
     runs-on: ubuntu-22.04
@@ -68,6 +72,8 @@ jobs:
           path: app/native/yogurt-system/target/release/yogurt-system
 
   windows:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: lock
     runs-on: windows-latest
     defaults:
