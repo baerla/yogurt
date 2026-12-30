@@ -1462,5 +1462,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "مقابلة مستخدم أو اختبار سهولة استخدام لمعرفة كيف يعمل الناس وما يحتاجون إليه. ليس للبيع أو التوظيف.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "فريق يخطط لمشروع أو مرحلة عمل: الأهداف والنطاق والجدول الزمني والمخاطر.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "فريق يراجع عملًا منتهيًا: ما سار جيدًا وما لم يسر جيدًا وما يجب تغييره.",
-  "Use words or phrases of up to {limit} characters.": "استخدم كلمات أو عبارات لا تتجاوز {limit} حرفًا."
+  "Use words or phrases of up to {limit} characters.": "استخدم كلمات أو عبارات لا تتجاوز {limit} حرفًا.",
+  "Enter a model.": "أدخل نموذجًا.",
+  "Local fallback": "بديل محلي",
+  "Meeting audio, names and custom words go to this address.": "يُرسل صوت الاجتماعات والأسماء والكلمات المخصصة إلى هذا العنوان.",
+  "Meeting audio, names and custom words go to {address}.": "يُرسل صوت الاجتماعات والأسماء والكلمات المخصصة إلى {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "ردّت واجهة التفريغ البعيدة بشيء لا يستطيع Yogurt قراءته: {reason}",
+  "The remote transcription API can’t be reached.": "يتعذر الوصول إلى واجهة التفريغ البعيدة.",
+  "The remote transcription API rejected the key.": "رفضت واجهة التفريغ البعيدة المفتاح.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "هذا العنوان غير مشفّر: يمكن قراءة الصوت ومفتاحك أثناء النقل.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "يفرّغ الكلام باستخدام خادمك الخاص لتحويل الكلام إلى نص، عبر واجهة برمجية بأسلوب OpenAI.",
+  "Transcription": "التفريغ النصي",
+  "Use a remote transcription API": "استخدام واجهة تفريغ بعيدة",
+  "Waiting for the remote transcription API": "في انتظار واجهة التفريغ البعيدة",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "عندما يتعذر الوصول إلى الواجهة أو لا تردّ، يتولى هذا الـ Mac التفريغ.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "عندما يتعذر الوصول إلى الواجهة أو لا تردّ، يتولى هذا الكمبيوتر التفريغ.",
+  "Yogurt couldn’t change the transcription settings.": "تعذر على Yogurt تغيير إعدادات التفريغ."
 }

@@ -126,7 +126,7 @@ Os dados das reuniões ficam no seu computador, a menos que você compartilhe um
 
 <br>
 
-> Não. Suas gravações, transcrições e notas ficam no seu computador, e os modelos de IA também rodam nele, sem aprender com as suas reuniões. Ninguém da equipe do Yogurt pode ler esse conteúdo. A única coisa que pode chegar até nós é um link de compartilhamento que você escolhe criar. Essa cópia é criptografada primeiro no seu computador, e a chave nunca chega ao nosso servidor. O Yogurt também acessa a internet para baixar os modelos, verificar se há atualizações, consultar seu calendário caso você adicione um link e buscar suas notas do Granola se você conectar o Granola.
+> Não. Suas gravações, transcrições e notas ficam no seu computador, e os modelos de IA também rodam nele, sem aprender com as suas reuniões. Ninguém da equipe do Yogurt pode ler esse conteúdo. A única coisa que pode chegar até nós é um link de compartilhamento que você escolhe criar. Essa cópia é criptografada primeiro no seu computador, e a chave nunca chega ao nosso servidor. O Yogurt também acessa a internet para baixar os modelos, verificar se há atualizações, consultar seu calendário caso você adicione um link e buscar suas notas do Granola se você conectar o Granola. A exceção: se você ativar uma API de transcrição remota em **Ajustes → Modelos**, o áudio das reuniões, os nomes e as palavras personalizadas vão para o servidor que você informar.
 
 </details>
 
@@ -134,7 +134,7 @@ Os dados das reuniões ficam no seu computador, a menos que você compartilhe um
 
 <br>
 
-> O Yogurt mantém suas reuniões no seu computador. O áudio nunca é enviado para servidores, e as transcrições e os resumos são feitos offline. Nada de uma reunião chega até nós, a menos que você crie um link de compartilhamento para ela. Isso permite usá-lo em chamadas com clientes, sessões de terapia, trabalhos jurídicos e reuniões de conselho em que o áudio não pode ser enviado a um serviço na nuvem. Você também pode desativar o salvamento do áudio nas **Configurações** e, como o Yogurt tem código aberto, qualquer pessoa pode verificar o que ele faz. Avise as pessoas antes de gravá-las e obtenha o consentimento delas quando a lei exigir. Links de compartilhamento não são adequados para prontuários de pacientes ou outras informações sujeitas a regulamentação.
+> O Yogurt mantém suas reuniões no seu computador. O áudio nunca é enviado para servidores, e as transcrições e os resumos são feitos offline. Nada de uma reunião chega até nós, a menos que você crie um link de compartilhamento para ela. Isso permite usá-lo em chamadas com clientes, sessões de terapia, trabalhos jurídicos e reuniões de conselho em que o áudio não pode ser enviado a um serviço na nuvem. Você também pode desativar o salvamento do áudio nas **Configurações** e, como o Yogurt tem código aberto, qualquer pessoa pode verificar o que ele faz. Avise as pessoas antes de gravá-las e obtenha o consentimento delas quando a lei exigir. Links de compartilhamento não são adequados para prontuários de pacientes ou outras informações sujeitas a regulamentação. A exceção: se você ativar uma API de transcrição remota em **Ajustes → Modelos**, o áudio das reuniões, os nomes e as palavras personalizadas vão para o servidor que você informar.
 
 </details>
 

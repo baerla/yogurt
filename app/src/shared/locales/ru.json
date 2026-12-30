@@ -1429,5 +1429,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Интервью с пользователем или юзабилити-тест, чтобы узнать, как люди работают и что им нужно. Не продажа и не наём.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Команда планирует проект или спринт: цели, объём, сроки и риски.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Команда оглядывается на завершённую работу: что получилось, что нет и что изменить.",
-  "Use words or phrases of up to {limit} characters.": "Используйте слова или фразы длиной до {limit} символов."
+  "Use words or phrases of up to {limit} characters.": "Используйте слова или фразы длиной до {limit} символов.",
+  "Enter a model.": "Введите модель.",
+  "Local fallback": "Локальный запасной вариант",
+  "Meeting audio, names and custom words go to this address.": "Звук встреч, имена и свои слова отправляются на этот адрес.",
+  "Meeting audio, names and custom words go to {address}.": "Звук встреч, имена и свои слова отправляются на {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Удалённый API расшифровки прислал ответ, который Yogurt не может прочитать: {reason}",
+  "The remote transcription API can’t be reached.": "Удалённый API расшифровки недоступен.",
+  "The remote transcription API rejected the key.": "Удалённый API расшифровки отклонил ключ.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Этот адрес не зашифрован: звук и ключ можно прочитать по пути.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Расшифровывает на вашем сервере распознавания речи через API в стиле OpenAI.",
+  "Transcription": "Расшифровка",
+  "Use a remote transcription API": "Использовать удалённый API расшифровки",
+  "Waiting for the remote transcription API": "Ожидание удалённого API расшифровки",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Если API недоступен или не отвечает, расшифровывает этот Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Если API недоступен или не отвечает, расшифровывает этот компьютер.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt не удалось изменить настройки расшифровки."
 }

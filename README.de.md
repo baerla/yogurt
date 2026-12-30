@@ -126,7 +126,7 @@ Deine Meetingdaten bleiben auf deinem Rechner, sofern du keine Notiz teilst, und
 
 <br>
 
-> Nein. Deine Aufnahmen, Transkripte und Notizen bleiben auf deinem Rechner, und die KI-Modelle laufen ebenfalls dort, sodass sie nicht aus deinen Meetings lernen. Niemand bei Yogurt kann sie lesen. Das Einzige, was uns erreichen kann, ist ein Freigabelink, den du selbst erstellst. Diese Kopie wird zuerst auf deinem Rechner verschlüsselt, und der Schlüssel erreicht unseren Server nie. Yogurt geht außerdem online, um Modelle herunterzuladen, nach Updates zu suchen, deinen Kalender abzurufen, falls du einen Kalenderlink hinterlegt hast, und deine Granola-Notizen abzurufen, wenn du Granola verbindest.
+> Nein. Deine Aufnahmen, Transkripte und Notizen bleiben auf deinem Rechner, und die KI-Modelle laufen ebenfalls dort, sodass sie nicht aus deinen Meetings lernen. Niemand bei Yogurt kann sie lesen. Das Einzige, was uns erreichen kann, ist ein Freigabelink, den du selbst erstellst. Diese Kopie wird zuerst auf deinem Rechner verschlüsselt, und der Schlüssel erreicht unseren Server nie. Yogurt geht außerdem online, um Modelle herunterzuladen, nach Updates zu suchen, deinen Kalender abzurufen, falls du einen Kalenderlink hinterlegt hast, und deine Granola-Notizen abzurufen, wenn du Granola verbindest. Die Ausnahme: Wenn du unter **Einstellungen → Modelle** eine externe Transkriptions-API einschaltest, werden Meeting-Audio, Namen und eigene Wörter an den Server gesendet, den du einträgst.
 
 </details>
 
@@ -134,7 +134,7 @@ Deine Meetingdaten bleiben auf deinem Rechner, sofern du keine Notiz teilst, und
 
 <br>
 
-> Yogurt speichert deine Meetings auf deinem Rechner. Audioaufnahmen werden nie hochgeladen, und Transkription und Zusammenfassung funktionieren offline. Nichts aus einem Meeting erreicht uns, es sei denn, du erstellst einen Freigabelink dafür. Damit eignet sich Yogurt für Kundengespräche, Therapiesitzungen, juristische Arbeit und Vorstandssitzungen, bei denen keine Audioaufnahmen in die Cloud gelangen dürfen. In den **Einstellungen** kannst du auch das Speichern von Audioaufnahmen ausschalten, und da Yogurt quelloffen ist, kann jeder die Funktionsweise überprüfen. Informiere die Teilnehmer, bevor du sie aufnimmst, und hole ihre Einwilligung ein, wo das Gesetz es verlangt. Freigabelinks sind nicht für Patientenakten oder andere gesetzlich regulierte Informationen gedacht.
+> Yogurt speichert deine Meetings auf deinem Rechner. Audioaufnahmen werden nie hochgeladen, und Transkription und Zusammenfassung funktionieren offline. Nichts aus einem Meeting erreicht uns, es sei denn, du erstellst einen Freigabelink dafür. Damit eignet sich Yogurt für Kundengespräche, Therapiesitzungen, juristische Arbeit und Vorstandssitzungen, bei denen keine Audioaufnahmen in die Cloud gelangen dürfen. In den **Einstellungen** kannst du auch das Speichern von Audioaufnahmen ausschalten, und da Yogurt quelloffen ist, kann jeder die Funktionsweise überprüfen. Informiere die Teilnehmer, bevor du sie aufnimmst, und hole ihre Einwilligung ein, wo das Gesetz es verlangt. Freigabelinks sind nicht für Patientenakten oder andere gesetzlich regulierte Informationen gedacht. Die Ausnahme: Wenn du unter **Einstellungen → Modelle** eine externe Transkriptions-API einschaltest, werden Meeting-Audio, Namen und eigene Wörter an den Server gesendet, den du einträgst.
 
 </details>
 

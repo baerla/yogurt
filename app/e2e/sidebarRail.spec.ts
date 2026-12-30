@@ -3,6 +3,7 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { SHARING_ENABLED } from '../src/shared/features'
 
 test('the hidden sidebar peeks over a full-width page and keeps folder actions available, including at narrow widths', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
@@ -70,9 +71,11 @@ test('the hidden sidebar peeks over a full-width page and keeps folder actions a
     await openFromCorner(page, 'settings-open')
     await expect(page.getByTestId('settings')).toBeVisible()
     await closeSettings(page)
-    await openFromCorner(page, 'corner-shared-links')
-    await expect(page.getByTestId('shared-links-page').getByRole('heading', { level: 1 })).toHaveText('Shared links')
-    await expect(panel).toHaveCount(0)
+    if (SHARING_ENABLED) {
+      await openFromCorner(page, 'corner-shared-links')
+      await expect(page.getByTestId('shared-links-page').getByRole('heading', { level: 1 })).toHaveText('Shared links')
+      await expect(panel).toHaveCount(0)
+    }
     await openTrash(page)
     await expect(page.getByTestId('trash-page').getByRole('heading', { level: 1 })).toHaveText('Trash')
     await expect(panel).toHaveCount(0)

@@ -4,6 +4,7 @@ import { Menu } from '@base-ui/react/menu'
 import { retryToast, toasts } from './TrashToast'
 import { Copy, Check, CircleAlert, FileDown, Link, ShareTray } from './Icons'
 import { ShareDialog } from './ShareDialog'
+import { SHARING_ENABLED } from '../../../shared/features'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { dirOf, language, t } from '../../../shared/i18n'
 import { command, keys, onMac, pressed } from '../keys'
@@ -165,15 +166,15 @@ export function ShareMenu({ id, shown, status, summaryLabel, hasEnhanced, hasNot
           data-suppress-hover={entering || undefined} onPointerMove={event => {
             if (entering && (event.movementX || event.movementY)) setEntering(false)
           }} finalFocus={destination.current ? false : undefined}>
-          {linked ? <>
+          {SHARING_ENABLED && (linked ? <>
             <Menu.Item data-testid="share-copy-link" label={t('Copy link')} disabled={!!copyLinkReason} aria-description={copyLinkReason} title={copyLinkReason}
               onClick={() => void copyLink()}><Copy size={15} aria-hidden="true" /><span>{t('Copy link')}</span></Menu.Item>
             <Menu.Item data-testid="share-link-settings" label={t('Link settings…')} onClick={openDialog}>
               <Link size={15} aria-hidden="true" /><span>{t('Link settings…')}</span>
             </Menu.Item>
           </> : <Menu.Item data-testid="share-create-link" label={currentLink?.failed ? t('Link settings…') : t('Create link…')} disabled={!!createReason} aria-description={createReason} title={createReason}
-            onClick={openDialog}><Link size={15} aria-hidden="true" /><span>{currentLink?.failed ? t('Link settings…') : t('Create link…')}</span></Menu.Item>}
-          <Menu.Separator className="workspace-menu-divider" />
+            onClick={openDialog}><Link size={15} aria-hidden="true" /><span>{currentLink?.failed ? t('Link settings…') : t('Create link…')}</span></Menu.Item>)}
+          {SHARING_ENABLED && <Menu.Separator className="workspace-menu-divider" />}
           <Menu.Item data-testid="share-copy-summary" label={t('Copy summary')} disabled={summaryWriting || !hasEnhanced} aria-description={summaryReason} title={summaryReason}
             onClick={() => void copy('notes', 'enhanced')}>
             <Copy size={15} aria-hidden="true" /><span>{t('Copy summary')}</span>{side === 'enhanced' && <kbd>{keys('⌘⇧C')}</kbd>}

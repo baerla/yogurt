@@ -8,7 +8,7 @@ type Status = { kind: 'live' | 'working' | 'needs-you'; label: string; active?: 
 export function meetingStatus(c: Pick<MeetingCard, 'state' | 'paused' | 'transcriptionState' | 'summaryStatus' | 'summaryHeld'>): Status | undefined {
   if (c.state === 'recording') return { kind: 'live', label: c.paused ? t('Paused') : t('Recording') }
   const state = c.transcriptionState
-  if (state === 'waiting-model' || state === 'waiting-recording') return { kind: 'working', label: t('Waiting') }
+  if (state === 'waiting-model' || state === 'waiting-recording' || state === 'waiting-remote') return { kind: 'working', label: t('Waiting') }
   if (transcriptionBusy(state)) return { kind: 'working', label: t('Transcribing'), active: true }
   // the speakers or the summary wait while the person dictates: still, until that work goes on
   if (c.summaryHeld === 'dictation' && (c.summaryStatus === 'transcribing' || c.summaryStatus === 'waiting')) return { kind: 'working', label: t('Waiting'), reason: t('Waiting for dictation to finish') }

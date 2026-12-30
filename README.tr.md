@@ -126,7 +126,7 @@ Bir notu paylaşmadığınız sürece toplantı verileri bilgisayarınızda kal�
 
 <br>
 
-> Hayır. Kayıtlarınız, konuşma dökümleriniz ve notlarınız bilgisayarınızda kalır. Yapay zekâ modelleri de orada çalışır ve toplantılarınızdan öğrenmez. Yogurt ekibinden kimse bunları okuyamaz. Bize ulaşabilecek tek şey, oluşturmayı seçtiğiniz bir paylaşım bağlantısıdır. Bu kopya önce bilgisayarınızda şifrelenir ve anahtar hiçbir zaman sunucumuza ulaşmaz. Yogurt ayrıca modellerini indirmek, güncellemeleri denetlemek, bir takvim bağlantısı eklediyseniz takviminizi okumak ve Granola’yı bağladıysanız Granola notlarınızı almak için internete bağlanır.
+> Hayır. Kayıtlarınız, konuşma dökümleriniz ve notlarınız bilgisayarınızda kalır. Yapay zekâ modelleri de orada çalışır ve toplantılarınızdan öğrenmez. Yogurt ekibinden kimse bunları okuyamaz. Bize ulaşabilecek tek şey, oluşturmayı seçtiğiniz bir paylaşım bağlantısıdır. Bu kopya önce bilgisayarınızda şifrelenir ve anahtar hiçbir zaman sunucumuza ulaşmaz. Yogurt ayrıca modellerini indirmek, güncellemeleri denetlemek, bir takvim bağlantısı eklediyseniz takviminizi okumak ve Granola’yı bağladıysanız Granola notlarınızı almak için internete bağlanır. İstisna: **Ayarlar → Modeller** bölümünde uzak bir transkripsiyon API’si açarsanız toplantı sesi, adlar ve özel sözcükler girdiğiniz sunucuya gönderilir.
 
 </details>
 
@@ -134,7 +134,7 @@ Bir notu paylaşmadığınız sürece toplantı verileri bilgisayarınızda kal�
 
 <br>
 
-> Yogurt toplantılarınızı bilgisayarınızda tutar. Ses kayıtları hiçbir zaman bir sunucuya yüklenmez. Yazıya dökme ve özetleme çevrimdışı yapılır. Bir toplantı için paylaşım bağlantısı oluşturmadığınız sürece o toplantıdan hiçbir şey bize ulaşmaz. Bu nedenle Yogurt, sesin bulut hizmetlerine gönderilemediği müşteri görüşmeleri, terapi seansları, hukuki çalışmalar ve yönetim kurulu toplantıları için uygundur. **Ayarlar** bölümünden ses kayıtlarının saklanmasını da kapatabilirsiniz. Yogurt açık kaynaklı olduğu için herkes nasıl çalıştığını inceleyebilir. İnsanları kaydetmeden önce bilgilendirin ve yasaların gerektirdiği durumlarda onaylarını alın. Paylaşım bağlantıları, hasta kayıtları veya mevzuata tabi diğer bilgiler için uygun değildir.
+> Yogurt toplantılarınızı bilgisayarınızda tutar. Ses kayıtları hiçbir zaman bir sunucuya yüklenmez. Yazıya dökme ve özetleme çevrimdışı yapılır. Bir toplantı için paylaşım bağlantısı oluşturmadığınız sürece o toplantıdan hiçbir şey bize ulaşmaz. Bu nedenle Yogurt, sesin bulut hizmetlerine gönderilemediği müşteri görüşmeleri, terapi seansları, hukuki çalışmalar ve yönetim kurulu toplantıları için uygundur. **Ayarlar** bölümünden ses kayıtlarının saklanmasını da kapatabilirsiniz. Yogurt açık kaynaklı olduğu için herkes nasıl çalıştığını inceleyebilir. İnsanları kaydetmeden önce bilgilendirin ve yasaların gerektirdiği durumlarda onaylarını alın. Paylaşım bağlantıları, hasta kayıtları veya mevzuata tabi diğer bilgiler için uygun değildir. İstisna: **Ayarlar → Modeller** bölümünde uzak bir transkripsiyon API’si açarsanız toplantı sesi, adlar ve özel sözcükler girdiğiniz sunucuya gönderilir.
 
 </details>
 

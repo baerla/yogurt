@@ -124,7 +124,7 @@ Meeting data stays local unless you share a note; Yogurt goes online for model d
 
 <br>
 
-> No. Your recordings, transcripts and notes stay on your computer, and the AI models run there too, so they don't learn from your meetings. Nobody at Yogurt can read them. The one thing that can reach us is a share link you choose to create. That copy is encrypted on your computer first, and the key never reaches our server. Yogurt also goes online to download its models, check for updates, read your calendar link if you add one, and fetch your Granola notes if you connect Granola.
+> No. Your recordings, transcripts and notes stay on your computer, and the AI models run there too, so they don't learn from your meetings. Nobody at Yogurt can read them. The one thing that can reach us is a share link you choose to create. That copy is encrypted on your computer first, and the key never reaches our server. Yogurt also goes online to download its models, check for updates, read your calendar link if you add one, and fetch your Granola notes if you connect Granola. The exception: if you turn on a remote transcription API in **Settings → Models**, meeting audio, names and custom words go to the server you enter.
 
 </details>
 
@@ -132,7 +132,7 @@ Meeting data stays local unless you share a note; Yogurt goes online for model d
 
 <br>
 
-> Yogurt keeps your meetings on your computer. Audio is never uploaded, and transcription and summaries run offline. Nothing from a meeting reaches us unless you create a share link for it. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Yogurt is open source, so anyone can check what it does. Let people know before you record them, and get their consent where the law requires it. Share links aren't the place for patient records or other regulated information.
+> Yogurt keeps your meetings on your computer. Audio is never uploaded, and transcription and summaries run offline. Nothing from a meeting reaches us unless you create a share link for it. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Yogurt is open source, so anyone can check what it does. Let people know before you record them, and get their consent where the law requires it. Share links aren't the place for patient records or other regulated information. The exception: if you turn on a remote transcription API in **Settings → Models**, meeting audio, names and custom words go to the server you enter.
 
 </details>
 

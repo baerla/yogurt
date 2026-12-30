@@ -1381,5 +1381,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Een gebruikersinterview of gebruikstest, om te leren hoe mensen werken en wat ze nodig hebben. Geen verkoop of werving.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Een team plant een project of sprint: doelen, scope, planning en risico’s.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Een team kijkt terug op afgerond werk: wat goed ging, wat niet en wat anders moet.",
-  "Use words or phrases of up to {limit} characters.": "Gebruik woorden of zinnen van maximaal {limit} tekens."
+  "Use words or phrases of up to {limit} characters.": "Gebruik woorden of zinnen van maximaal {limit} tekens.",
+  "Enter a model.": "Voer een model in.",
+  "Local fallback": "Lokale terugval",
+  "Meeting audio, names and custom words go to this address.": "Vergaderaudio, namen en eigen woorden worden naar dit adres gestuurd.",
+  "Meeting audio, names and custom words go to {address}.": "Vergaderaudio, namen en eigen woorden worden naar {address} gestuurd.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "De externe transcriptie-API antwoordde iets wat Yogurt niet kan lezen: {reason}",
+  "The remote transcription API can’t be reached.": "De externe transcriptie-API is niet bereikbaar.",
+  "The remote transcription API rejected the key.": "De externe transcriptie-API heeft de sleutel geweigerd.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Dit adres is niet versleuteld: de audio en je sleutel kunnen onderweg worden gelezen.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transcribeert met je eigen spraak-naar-tekstserver, via een API in OpenAI-stijl.",
+  "Transcription": "Transcriptie",
+  "Use a remote transcription API": "Een externe transcriptie-API gebruiken",
+  "Waiting for the remote transcription API": "Wachten op de externe transcriptie-API",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Als de API niet bereikbaar is of niet antwoordt, transcribeert deze Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Als de API niet bereikbaar is of niet antwoordt, transcribeert deze pc.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt kon de transcriptie-instellingen niet wijzigen."
 }

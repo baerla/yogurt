@@ -63,7 +63,7 @@ import { createMedia } from './media'
 import { createTray, linuxTrayHost } from './tray'
 import { calendarEventUrl, trayWindowEnd } from './trayMenu'
 import { asrFor, SetupController } from './setup'
-import { fakeMeasure, fakeParakeetMeasure, fakeParakeetTry, measureParakeet, measureSpeed, speedClipPath, speedStore, stopTiming } from './asr/speedCheck'
+import { fakeMeasure, fakeParakeetMeasure, fakeParakeetTry, measureParakeet, measureSpeed, readWav, speedClipPath, speedStore, stopTiming } from './asr/speedCheck'
 import { killStale, parakeetServerPath, vadModelPath, whisperServerPath } from './asr/server'
 import { asrKillSwitch, needsWhisper } from './asr/parakeet'
 import { cohereFirst } from './asr/routes'
@@ -80,7 +80,7 @@ import { activeMeeting, bindMeetingApp, changeAttendee, getMeeting, initMeetings
 import { deleteMeeting } from './deleteMeeting'
 import { emptyTrash, moveToTrash, purgeTrash } from './trash'
 import { createFinishingPass } from './finishingPass'
-import { isId, text, rewriteNote, templatePick, notesAiInput } from './ipcArgs'
+import { isId, text, rewriteNote, templatePick, notesAiInput, remoteAsrInput } from './ipcArgs'
 import { hookMics } from './mics'
 import { activeCapture, audioHelperPath, hookCapture, joinParts, onCaptureStart, onRecordingEvent, prepareAppend, recordingFinished, recordingPaused, recordingSettled, rejoinInterrupted, setMicMuted, setRecordingPaused, settleRecording, tell, type WarnCode } from './capture'
 import { createWidget } from './widget'
@@ -102,6 +102,7 @@ import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
 import { createNotesModel } from './notes/model'
 import { createNotesRouter, providerLlm, type SavedNotesAi } from './notesAi/router'
 import { createNotesAiSettings } from './notesAi/settings'
+import { createRemoteAsrSettings } from './asr/remoteSettings'
 import { detectNotesAi, findCli } from './notesAi/detect'
 import { openSignIn } from './notesAi/signIn'
 import { LOCAL_SERVERS } from '../shared/notesAi'
@@ -140,6 +141,7 @@ import { deleteRecording } from './deleteRecording'
 import { lastRecordedAt, AUDIO_SCHEME, audioExts, createAudioHandler, playbackFile, trackFile, hasRecordedAudio, type AudioExt } from './audio'
 import { helperDecode, wavDecode } from './asr/backfill'
 import { finishQuit, hookUpdates, isPreviewBuild, updatesOn } from './updates'
+import { UPDATES_ENABLED } from '../shared/features'
 import { companionDeviceName } from './companion/deviceName'
 import { createCompanion, type Companion } from './companion'
 import { askSources } from './companion/handlers'
@@ -948,7 +950,7 @@ app.whenReady().then(() => {
     canPaste: async () => (await permissions.status()).accessibility === 'granted',
     allowPaste: () => permissions.openSettings('accessibility'),
     words: () => cleanJargon(loadSettings(settingsFile).jargon),
-    read: (samples, signal, words) => readDictation(samples, { signal, words }), warm: warmDictation,
+    read: (samples, signal, words, used) => readDictation(samples, { signal, words, used }), warm: warmDictation,
     quick: (samples, signal) => readDictation(samples, { signal, words: [], quick: true }) })
   app.on('will-quit', () => dictation.stop())
   const micShortcut = hookMicShortcut(settingsFile)
@@ -974,7 +976,17 @@ app.whenReady().then(() => {
   const asrNow = (language?: string | null) => { const i = setup.installed(); return i && asrFor(i, language === undefined ? spokenSetting(loadSettings(settingsFile)) : language === 'en' ? 'en' : 'multi') }
   // Abort notes before any recording path can warm speech (including capture restarts and Resume).
   onMeetingStart(() => queue.recordingChanged())
-  hookTranscription({ dictionary, store, modelPath: language => asrNow(language)?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
+  const remoteAsr = createRemoteAsrSettings({
+    file: settingsFile, seal: sealSecret, open: openSecret, clip: () => readWav(readFileSync(speedClipPath() ?? '')),
+    changed: () => { void savedTranscriptions.pump() },
+  })
+  ipcMain.handle('remote-asr:state', () => remoteAsr.state())
+  ipcMain.handle('remote-asr:save', (event, input: unknown) => {
+    const choice = remoteAsrInput(input)
+    if (event.sender !== win?.webContents || !choice) throw new Error('Invalid choice')
+    return remoteAsr.save(choice)
+  })
+  hookTranscription({ dictionary, store, remote: remoteAsr, modelPath: language => asrNow(language)?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
     beforeLoad: () => queue.beforeSpeech(),
     // Parakeet for the languages it covers, once it is downloaded and checked (whisper reads everything until then, and with the kill switch)
     parakeet: () => { const i = setup.installed(); return i?.parakeet && i.lid && !parakeetOff() ? { model: i.parakeet, lid: i.lid } : undefined },
@@ -1231,7 +1243,9 @@ app.whenReady().then(() => {
   // transcribing a saved recording (an upload, a meeting transcribed after the call) counts too: quitting lost it (#241)
   busyNow = () => !!activeMeeting() || transcribing() || queue.busy() || setup.state.phase === 'checking' || setup.state.phase === 'downloading'
   const savedTranscriptions = createSavedTranscriptions({
-    store, ready: () => !!setup.installed()?.asr, recording: () => !!activeMeeting() || !!resumingId || finishing, live: transcriptOpen,
+    store, ready: () => !!setup.installed()?.asr || !!remoteAsr.config(),
+    remoteWait: () => { const c = remoteAsr.config(); return c && !c.fallback ? remoteAsr.health.retryIn() : undefined },
+    recording: () => !!activeMeeting() || !!resumingId || finishing, live: transcriptOpen,
     tracks: async id => {
       await recordingSettled(id)
       const tracks: Partial<Record<'me'|'them',AsyncIterable<Float32Array>>> = {}
@@ -1942,7 +1956,7 @@ app.whenReady().then(() => {
   startDetection(() => calendarLinks?.invalidate(), mics, settingsFile)
   void setup.start()
   // new versions from GitHub Releases, downloaded in the background and installed on quit
-  const updatesAvailable = updatesOn({ packaged: app.isPackaged, fake: isFake(), profile: !!process.env.YOGURT_USER_DATA, platform: process.platform, appImage: !!process.env.APPIMAGE,
+  const updatesAvailable = UPDATES_ENABLED && updatesOn({ packaged: app.isPackaged, fake: isFake(), profile: !!process.env.YOGURT_USER_DATA, platform: process.platform, appImage: !!process.env.APPIMAGE,
     feed: app.isPackaged && existsSync(join(process.resourcesPath, 'app-update.yml')),
     preview: app.isPackaged && isPreviewBuild((() => { try { return readFileSync(join(app.getAppPath(), 'package.json'), 'utf8') } catch { return '' } })()) })
   hookUpdates({ file: join(userDataDir(), 'settings.json'), available: updatesAvailable, recording: () => !!activeMeeting(), quiet: () => !!quietStart?.quiet(),

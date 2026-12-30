@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "人の働き方や必要なことを知るためのユーザーインタビューやユーザビリティテスト。販売や採用は含まない。",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "チームがプロジェクトやスプリントを計画する。目標、範囲、日程、リスク。",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "チームが終わった仕事を振り返る。うまくいったこと、いかなかったこと、変えること。",
-  "Use words or phrases of up to {limit} characters.": "{limit}文字以内の単語やフレーズを入力してください。"
+  "Use words or phrases of up to {limit} characters.": "{limit}文字以内の単語やフレーズを入力してください。",
+  "Enter a model.": "モデルを入力してください。",
+  "Local fallback": "ローカルで代替",
+  "Meeting audio, names and custom words go to this address.": "会議の音声、名前、登録した単語はこのアドレスに送信されます。",
+  "Meeting audio, names and custom words go to {address}.": "会議の音声、名前、登録した単語は {address} に送信されます。",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "リモート文字起こし API から Yogurt が読み取れない応答がありました：{reason}",
+  "The remote transcription API can’t be reached.": "リモート文字起こし API に接続できません。",
+  "The remote transcription API rejected the key.": "リモート文字起こし API がキーを拒否しました。",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "このアドレスは暗号化されていません。音声とキーが通信中に読み取られる可能性があります。",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "OpenAI 形式の API を使い、ご自身の音声認識サーバーで文字起こしします。",
+  "Transcription": "文字起こし",
+  "Use a remote transcription API": "リモート文字起こし API を使う",
+  "Waiting for the remote transcription API": "リモート文字起こし API を待っています",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "API に接続できないか応答がない場合は、この Mac が文字起こしします。",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "API に接続できないか応答がない場合は、この PC が文字起こしします。",
+  "Yogurt couldn’t change the transcription settings.": "文字起こしの設定を変更できませんでした。"
 }

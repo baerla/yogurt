@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SHARING_ENABLED } from '../../../shared/features'
 import { DirectionProvider } from '@base-ui/react/direction-provider'
 import { Menu } from '@base-ui/react/menu'
 import { Tooltip } from '@base-ui/react/tooltip'
@@ -122,7 +123,7 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
                 if (entering && (event.movementX || event.movementY)) setEntering(false)
               }}
               finalFocus={destination.current ? false : undefined}>
-              {cornerRows.map(id => {
+              {cornerRows.filter(id => SHARING_ENABLED || id !== 'shared-links').map(id => {
                 if (id === 'divider') return <Menu.Separator key={id} className="workspace-menu-divider" />
                 const Icon = id === 'github' || id === 'discord' ? null : glyphs[id]
                 const icon = Icon ? <Icon size={15} aria-hidden="true" /> : <span className={'corner-mark ' + id} aria-hidden="true" />

@@ -5,6 +5,9 @@ import { CornerMenu } from '../src/renderer/src/components/CornerMenu'
 import { cornerLinks, cornerRows, knownRelease, newerRelease, restartState } from '../src/renderer/src/components/cornerMenuModel'
 import type { UpdateStatus } from '../src/shared/types'
 
+// switched off in this build (shared/features.ts): these cover the feature itself
+vi.mock('../src/shared/features', () => ({ SHARING_ENABLED: true }))
+
 vi.mock('react', async original => ({ ...await original<typeof import('react')>(), useState: vi.fn(), useRef: vi.fn(), useEffect: vi.fn() }))
 const ready: UpdateStatus = { version: '0.3.9', next: '0.3.10', state: 'ready', available: true, on: true }
 const off = vi.fn(), restart = vi.fn(), go = vi.fn(), shortcuts = vi.fn()

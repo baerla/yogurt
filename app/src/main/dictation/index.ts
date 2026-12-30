@@ -25,7 +25,7 @@ const LIVE_W = 380
 /**
  * Dictation (Settings → Dictation, off until turned on): a shortcut starts capture and a level meter, and the next press types the final words. Mac and Windows; never Linux.
  */
-export function hookDictation(d: { settingsFile: string; profile: string; english?(): boolean; canPaste(): Promise<boolean>; allowPaste(): Promise<void>; read(samples: Float32Array, signal: AbortSignal, words: string[]): Promise<string>; words(): string[]; dictionary?(): import('../../shared/dictionary').DictionaryEntry[]
+export function hookDictation(d: { settingsFile: string; profile: string; english?(): boolean; canPaste(): Promise<boolean>; allowPaste(): Promise<void>; read(samples: Float32Array, signal: AbortSignal, words: string[], used: (by: string) => void): Promise<string>; words(): string[]; dictionary?(): import('../../shared/dictionary').DictionaryEntry[]
   /** a quick reading of the newest audio, for "Show what you're saying" */
   quick?(samples: Float32Array, signal: AbortSignal): Promise<string>
   /** a dictation started or ended */
@@ -169,7 +169,7 @@ export function hookDictation(d: { settingsFile: string; profile: string; englis
   const transfer = createDictationClipboard()
   const session = createDictation({
     hasSpeech: (samples, signal) => isFake() ? Promise.resolve(true) : hasDictationSpeech(samples, signal),
-    read: (samples, signal) => d.read(samples, signal, d.words()),
+    read: (samples, signal, used) => d.read(samples, signal, d.words(), used),
     words: d.words, dictionary: d.dictionary,
     english: d.english,
     active: d.active,

@@ -126,7 +126,7 @@ Los datos de las reuniones se quedan en tu equipo salvo que compartas una nota y
 
 <br>
 
-> No. Tus grabaciones, transcripciones y notas se quedan en tu equipo, y los modelos de IA también se ejecutan allí, por lo que no aprenden de tus reuniones. Nadie de Yogurt puede leerlas. Lo único que puede llegarnos es un enlace para compartir que tú decidas crear. Esa copia se cifra primero en tu equipo y la clave nunca llega a nuestro servidor. Yogurt también se conecta a internet para descargar sus modelos, buscar actualizaciones, consultar tu calendario si añades un enlace y obtener tus notas de Granola si conectas Granola.
+> No. Tus grabaciones, transcripciones y notas se quedan en tu equipo, y los modelos de IA también se ejecutan allí, por lo que no aprenden de tus reuniones. Nadie de Yogurt puede leerlas. Lo único que puede llegarnos es un enlace para compartir que tú decidas crear. Esa copia se cifra primero en tu equipo y la clave nunca llega a nuestro servidor. Yogurt también se conecta a internet para descargar sus modelos, buscar actualizaciones, consultar tu calendario si añades un enlace y obtener tus notas de Granola si conectas Granola. La excepción: si activas una API de transcripción remota en **Ajustes → Modelos**, el audio de las reuniones, los nombres y las palabras personalizadas van al servidor que indiques.
 
 </details>
 
@@ -134,7 +134,7 @@ Los datos de las reuniones se quedan en tu equipo salvo que compartas una nota y
 
 <br>
 
-> Yogurt guarda tus reuniones en tu equipo. El audio nunca se sube a internet, y tanto la transcripción como los resúmenes se generan sin conexión. No nos llega nada de una reunión salvo que crees un enlace para compartirla. Por eso es una buena opción para llamadas con clientes, sesiones de terapia, asuntos jurídicos y reuniones de consejos de administración en las que el audio no puede enviarse a un servicio en la nube. También puedes desactivar el guardado de audio en **Ajustes** y, como Yogurt es de código abierto, cualquiera puede comprobar cómo funciona. Avisa a las personas antes de grabarlas y obtén su consentimiento cuando lo exija la ley. Los enlaces para compartir no son adecuados para historiales clínicos ni otra información sujeta a regulación.
+> Yogurt guarda tus reuniones en tu equipo. El audio nunca se sube a internet, y tanto la transcripción como los resúmenes se generan sin conexión. No nos llega nada de una reunión salvo que crees un enlace para compartirla. Por eso es una buena opción para llamadas con clientes, sesiones de terapia, asuntos jurídicos y reuniones de consejos de administración en las que el audio no puede enviarse a un servicio en la nube. También puedes desactivar el guardado de audio en **Ajustes** y, como Yogurt es de código abierto, cualquiera puede comprobar cómo funciona. Avisa a las personas antes de grabarlas y obtén su consentimiento cuando lo exija la ley. Los enlaces para compartir no son adecuados para historiales clínicos ni otra información sujeta a regulación. La excepción: si activas una API de transcripción remota en **Ajustes → Modelos**, el audio de las reuniones, los nombres y las palabras personalizadas van al servidor que indiques.
 
 </details>
 

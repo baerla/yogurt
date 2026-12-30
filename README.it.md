@@ -125,7 +125,7 @@ I dati delle riunioni restano sul tuo computer a meno che tu non condivida un ap
 
 <br>
 
-> No. Le registrazioni, le trascrizioni e gli appunti restano sul tuo computer e anche i modelli di IA vengono eseguiti lì, quindi non imparano dalle tue riunioni. Nessuno a Yogurt può leggerli. L’unica cosa che può arrivarci è un link di condivisione che scegli di creare. Quella copia viene prima crittografata sul tuo computer e la chiave non raggiunge mai il nostro server. Yogurt si collega a Internet anche per scaricare i modelli, verificare se ci sono aggiornamenti, leggere il calendario se ne aggiungi il link e recuperare i tuoi appunti da Granola se colleghi Granola.
+> No. Le registrazioni, le trascrizioni e gli appunti restano sul tuo computer e anche i modelli di IA vengono eseguiti lì, quindi non imparano dalle tue riunioni. Nessuno a Yogurt può leggerli. L’unica cosa che può arrivarci è un link di condivisione che scegli di creare. Quella copia viene prima crittografata sul tuo computer e la chiave non raggiunge mai il nostro server. Yogurt si collega a Internet anche per scaricare i modelli, verificare se ci sono aggiornamenti, leggere il calendario se ne aggiungi il link e recuperare i tuoi appunti da Granola se colleghi Granola. L’eccezione: se attivi un’API di trascrizione remota in **Impostazioni → Modelli**, l’audio delle riunioni, i nomi e le parole personalizzate vanno al server che indichi.
 
 </details>
 
@@ -133,7 +133,7 @@ I dati delle riunioni restano sul tuo computer a meno che tu non condivida un ap
 
 <br>
 
-> Yogurt conserva le tue riunioni sul tuo computer. L’audio non viene mai caricato online e Yogurt trascrive e riassume offline. Non ci arriva nulla di una riunione a meno che tu non crei un link per condividerla. È quindi adatto alle chiamate con i clienti, alle sedute di terapia, al lavoro legale e alle riunioni del consiglio di amministrazione in cui l’audio non può essere inviato a un servizio cloud. Puoi anche disattivare il salvataggio dell’audio nelle **Impostazioni** e, dato che Yogurt è open source, chiunque può verificarne il funzionamento. Avvisa le persone prima di registrarle e ottieni il loro consenso quando la legge lo richiede. I link di condivisione non sono adatti alle cartelle cliniche o ad altre informazioni soggette a normative specifiche.
+> Yogurt conserva le tue riunioni sul tuo computer. L’audio non viene mai caricato online e Yogurt trascrive e riassume offline. Non ci arriva nulla di una riunione a meno che tu non crei un link per condividerla. È quindi adatto alle chiamate con i clienti, alle sedute di terapia, al lavoro legale e alle riunioni del consiglio di amministrazione in cui l’audio non può essere inviato a un servizio cloud. Puoi anche disattivare il salvataggio dell’audio nelle **Impostazioni** e, dato che Yogurt è open source, chiunque può verificarne il funzionamento. Avvisa le persone prima di registrarle e ottieni il loro consenso quando la legge lo richiede. I link di condivisione non sono adatti alle cartelle cliniche o ad altre informazioni soggette a normative specifiche. L’eccezione: se attivi un’API di trascrizione remota in **Impostazioni → Modelli**, l’audio delle riunioni, i nomi e le parole personalizzate vanno al server che indichi.
 
 </details>
 

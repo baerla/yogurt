@@ -32,6 +32,8 @@ env:
 
 jobs:
   build:
+    # off on this branch: no Windows or Linux builds
+    if: false
     strategy:
       fail-fast: false
       matrix:

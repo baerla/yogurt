@@ -1354,5 +1354,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "यूज़र इंटरव्यू या उपयोगिता परीक्षण, यह जानने के लिए कि लोग कैसे काम करते हैं और उन्हें क्या चाहिए। बिक्री या भर्ती नहीं।",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "टीम किसी प्रोजेक्ट या स्प्रिंट की योजना बनाती है: लक्ष्य, दायरा, समयसीमा और जोखिम।",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "टीम पूरे हुए काम को पीछे मुड़कर देखती है: क्या अच्छा रहा, क्या नहीं और क्या बदलना है।",
-  "Use words or phrases of up to {limit} characters.": "अधिकतम {limit} अक्षरों वाले शब्द या वाक्यांश इस्तेमाल करें।"
+  "Use words or phrases of up to {limit} characters.": "अधिकतम {limit} अक्षरों वाले शब्द या वाक्यांश इस्तेमाल करें।",
+  "Enter a model.": "कोई मॉडल डालें।",
+  "Local fallback": "लोकल फ़ॉलबैक",
+  "Meeting audio, names and custom words go to this address.": "मीटिंग का ऑडियो, नाम और कस्टम शब्द इस पते पर भेजे जाते हैं।",
+  "Meeting audio, names and custom words go to {address}.": "मीटिंग का ऑडियो, नाम और कस्टम शब्द {address} पर भेजे जाते हैं।",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "रिमोट ट्रांसक्रिप्शन API ने ऐसा जवाब दिया जिसे Yogurt पढ़ नहीं सकता: {reason}",
+  "The remote transcription API can’t be reached.": "रिमोट ट्रांसक्रिप्शन API तक पहुँचा नहीं जा सकता।",
+  "The remote transcription API rejected the key.": "रिमोट ट्रांसक्रिप्शन API ने कुंजी अस्वीकार कर दी।",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "यह पता एन्क्रिप्टेड नहीं है: ऑडियो और आपकी कुंजी रास्ते में पढ़ी जा सकती है।",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "OpenAI जैसे API के ज़रिए आपके अपने स्पीच-टू-टेक्स्ट सर्वर से ट्रांसक्राइब करता है।",
+  "Transcription": "ट्रांसक्रिप्शन",
+  "Use a remote transcription API": "रिमोट ट्रांसक्रिप्शन API इस्तेमाल करें",
+  "Waiting for the remote transcription API": "रिमोट ट्रांसक्रिप्शन API का इंतज़ार है",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "जब API तक पहुँचा न जा सके या वह जवाब न दे, तो यह Mac ट्रांसक्राइब करता है।",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "जब API तक पहुँचा न जा सके या वह जवाब न दे, तो यह PC ट्रांसक्राइब करता है।",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt ट्रांसक्रिप्शन सेटिंग नहीं बदल सका।"
 }

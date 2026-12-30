@@ -672,7 +672,7 @@ export class Store {
   /** Waiting or queued labels on meetings with nothing left to transcribe (recordings, not uploads or replacements): cleared, their ids returned */
   clearFinishedTranscriptionStates(): string[] {
     return (this.db.prepare(`UPDATE meetings SET transcription_state=NULL WHERE transcription_pending=0 AND transcription_again=0 AND COALESCE(source,'')!='audio-file'
-      AND transcription_state IN ('queued','transcribing','waiting-model','waiting-recording') RETURNING id`).all() as Array<{ id: string }>).map(r => r.id)
+      AND transcription_state IN ('queued','transcribing','waiting-model','waiting-recording','waiting-remote') RETURNING id`).all() as Array<{ id: string }>).map(r => r.id)
   }
   /** Clear obsolete work on recording start, preserving its manual transcription choice. */
   clearTranscriptionState(id:string) { this.db.prepare("UPDATE meetings SET transcription_state=CASE WHEN transcription_state='manual' THEN 'manual' END,transcription_again=0 WHERE id=?").run(id);this.clearTranscriptionDraft(id) }

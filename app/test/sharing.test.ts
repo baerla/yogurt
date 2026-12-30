@@ -8,6 +8,9 @@ import { isShareOptions, isShareUpdate } from '../src/shared/sharing'
 import { moveToTrash } from '../src/main/trash'
 import { applyOp } from '../src/main/companion/records'
 
+// switched off in this build (shared/features.ts): these cover the feature itself
+vi.mock('../src/shared/features', () => ({ SHARING_ENABLED: true }))
+
 const token = (bytes: number) => randomBytes(bytes).toString('base64url')
 const day = 86_400_000
 const handlers = new Map<string, (...args: any[]) => any>()

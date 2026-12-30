@@ -8,6 +8,9 @@ import { flushOpenNotes } from '../src/renderer/src/noteAutosave'
 import { LOCALES, setLanguage } from '../src/shared/i18n'
 import type { SharedLink } from '../src/shared/sharing'
 
+// switched off in this build (shared/features.ts): these cover the feature itself
+vi.mock('../src/shared/features', () => ({ SHARING_ENABLED: true }))
+
 const hooks = vi.hoisted(() => ({ values: [] as unknown[], refs: [] as { current: unknown }[], state: 0, ref: 0, effect: 0,
   effects: [] as { deps?: unknown[]; run: () => void | (() => void); cleanup?: () => void; pending: boolean }[] }))
 vi.mock('react', async original => ({ ...await original<typeof import('react')>(),

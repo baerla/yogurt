@@ -1303,5 +1303,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "การสัมภาษณ์ผู้ใช้หรือทดสอบการใช้งาน เพื่อเรียนรู้ว่าผู้คนทำงานอย่างไรและต้องการอะไร ไม่ใช่การขายหรือจ้างงาน",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "ทีมวางแผนโปรเจกต์หรือสปรินต์ เช่น เป้าหมาย ขอบเขต กำหนดเวลา และความเสี่ยง",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "ทีมมองย้อนงานที่เสร็จแล้วว่าอะไรไปได้ดี อะไรไม่ดี และควรเปลี่ยนอะไร",
-  "Use words or phrases of up to {limit} characters.": "ใช้คำหรือวลีที่มีความยาวไม่เกิน {limit} อักขระ"
+  "Use words or phrases of up to {limit} characters.": "ใช้คำหรือวลีที่มีความยาวไม่เกิน {limit} อักขระ",
+  "Enter a model.": "ป้อนชื่อโมเดล",
+  "Local fallback": "สำรองในเครื่อง",
+  "Meeting audio, names and custom words go to this address.": "เสียงการประชุม ชื่อ และคำที่กำหนดเองจะถูกส่งไปยังที่อยู่นี้",
+  "Meeting audio, names and custom words go to {address}.": "เสียงการประชุม ชื่อ และคำที่กำหนดเองจะถูกส่งไปยัง {address}",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "API ถอดเสียงระยะไกลตอบกลับมาในแบบที่ Yogurt อ่านไม่ได้: {reason}",
+  "The remote transcription API can’t be reached.": "ติดต่อ API ถอดเสียงระยะไกลไม่ได้",
+  "The remote transcription API rejected the key.": "API ถอดเสียงระยะไกลปฏิเสธคีย์",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "ที่อยู่นี้ไม่ได้เข้ารหัส: เสียงและคีย์ของคุณอาจถูกอ่านระหว่างทาง",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "ถอดเสียงด้วยเซิร์ฟเวอร์แปลงเสียงเป็นข้อความของคุณเอง ผ่าน API รูปแบบ OpenAI",
+  "Transcription": "การถอดเสียง",
+  "Use a remote transcription API": "ใช้ API ถอดเสียงระยะไกล",
+  "Waiting for the remote transcription API": "กำลังรอ API ถอดเสียงระยะไกล",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "เมื่อติดต่อ API ไม่ได้หรือไม่ตอบ Mac เครื่องนี้จะถอดเสียงแทน",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "เมื่อติดต่อ API ไม่ได้หรือไม่ตอบ พีซีเครื่องนี้จะถอดเสียงแทน",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt เปลี่ยนการตั้งค่าการถอดเสียงไม่ได้"
 }

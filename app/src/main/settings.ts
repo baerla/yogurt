@@ -26,6 +26,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   introSeen?: boolean
   /** another AI writes the notes (Settings → Models); left out: this computer's model. A server's key is sealed like a calendar link */
   notesAi?: import('../shared/notesAi').NotesAi & { key?: string }
+  /** a speech-to-text API of the person's own (Settings → Models → Transcription). Its key is sealed like the notes server's */
+  remoteAsr?: { enabled: boolean; url: string; model: string; fallback: boolean; key?: string }
   /** The optional bigger notes model stays off until explicitly downloaded again. */
   notesUpgradeSkipped?: boolean
   /** no screen sets this: "whisper" turns Parakeet off and transcribes as before it existed (also YOGURT_ASR=whisper) */

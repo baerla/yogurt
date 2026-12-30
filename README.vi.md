@@ -126,7 +126,7 @@ Dữ liệu cuộc họp được giữ trên máy trừ khi bạn chia sẻ ghi
 
 <br>
 
-> Không. Bản ghi âm, bản chép lời và ghi chú đều nằm trên máy bạn, và các mô hình AI cũng chạy trên đó nên không học từ các cuộc họp của bạn. Không ai ở Yogurt đọc được những nội dung này. Thứ duy nhất có thể đến với chúng tôi là liên kết chia sẻ mà bạn chọn tạo. Bản sao đó được mã hóa trên máy bạn trước, và khóa không bao giờ đến máy chủ của chúng tôi. Yogurt cũng kết nối mạng để tải mô hình, kiểm tra bản cập nhật, đọc lịch nếu bạn thêm liên kết lịch và lấy ghi chú từ Granola nếu bạn kết nối Granola.
+> Không. Bản ghi âm, bản chép lời và ghi chú đều nằm trên máy bạn, và các mô hình AI cũng chạy trên đó nên không học từ các cuộc họp của bạn. Không ai ở Yogurt đọc được những nội dung này. Thứ duy nhất có thể đến với chúng tôi là liên kết chia sẻ mà bạn chọn tạo. Bản sao đó được mã hóa trên máy bạn trước, và khóa không bao giờ đến máy chủ của chúng tôi. Yogurt cũng kết nối mạng để tải mô hình, kiểm tra bản cập nhật, đọc lịch nếu bạn thêm liên kết lịch và lấy ghi chú từ Granola nếu bạn kết nối Granola. Ngoại lệ: nếu bạn bật API chép lời từ xa trong **Cài đặt → Mô hình**, âm thanh cuộc họp, tên và từ tùy chỉnh sẽ được gửi đến máy chủ bạn nhập.
 
 </details>
 
@@ -134,7 +134,7 @@ Dữ liệu cuộc họp được giữ trên máy trừ khi bạn chia sẻ ghi
 
 <br>
 
-> Yogurt giữ các cuộc họp trên máy bạn. Âm thanh không bao giờ được tải lên mạng, còn việc chép lời và tóm tắt diễn ra khi ngoại tuyến. Không có gì từ cuộc họp đến với chúng tôi trừ khi bạn tạo liên kết chia sẻ cho cuộc họp đó. Vì vậy, Yogurt phù hợp với các cuộc gọi với khách hàng, buổi trị liệu, công việc pháp lý và cuộc họp hội đồng quản trị khi âm thanh không được phép gửi lên dịch vụ đám mây. Bạn cũng có thể tắt tính năng lưu bản ghi âm trong **Cài đặt**, và vì Yogurt có mã nguồn mở nên ai cũng có thể kiểm tra cách ứng dụng hoạt động. Hãy thông báo cho mọi người trước khi ghi âm họ và xin sự đồng ý khi pháp luật yêu cầu. Liên kết chia sẻ không phù hợp với hồ sơ bệnh nhân hay các thông tin khác chịu sự quản lý của pháp luật.
+> Yogurt giữ các cuộc họp trên máy bạn. Âm thanh không bao giờ được tải lên mạng, còn việc chép lời và tóm tắt diễn ra khi ngoại tuyến. Không có gì từ cuộc họp đến với chúng tôi trừ khi bạn tạo liên kết chia sẻ cho cuộc họp đó. Vì vậy, Yogurt phù hợp với các cuộc gọi với khách hàng, buổi trị liệu, công việc pháp lý và cuộc họp hội đồng quản trị khi âm thanh không được phép gửi lên dịch vụ đám mây. Bạn cũng có thể tắt tính năng lưu bản ghi âm trong **Cài đặt**, và vì Yogurt có mã nguồn mở nên ai cũng có thể kiểm tra cách ứng dụng hoạt động. Hãy thông báo cho mọi người trước khi ghi âm họ và xin sự đồng ý khi pháp luật yêu cầu. Liên kết chia sẻ không phù hợp với hồ sơ bệnh nhân hay các thông tin khác chịu sự quản lý của pháp luật. Ngoại lệ: nếu bạn bật API chép lời từ xa trong **Cài đặt → Mô hình**, âm thanh cuộc họp, tên và từ tùy chỉnh sẽ được gửi đến máy chủ bạn nhập.
 
 </details>
 

@@ -1440,5 +1440,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Rozhovor s uživatelem nebo test použitelnosti: jak lidé pracují a co potřebují. Ne prodej ani nábor.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Tým plánuje projekt nebo sprint: cíle, rozsah, časový plán a rizika.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Tým se ohlíží za hotovou prací: co se povedlo, co ne a co změnit.",
-  "Use words or phrases of up to {limit} characters.": "Použijte slova nebo fráze do {limit} znaků."
+  "Use words or phrases of up to {limit} characters.": "Použijte slova nebo fráze do {limit} znaků.",
+  "Enter a model.": "Zadejte model.",
+  "Local fallback": "Místní záloha",
+  "Meeting audio, names and custom words go to this address.": "Zvuk schůzek, jména a vlastní slova se odesílají na tuto adresu.",
+  "Meeting audio, names and custom words go to {address}.": "Zvuk schůzek, jména a vlastní slova se odesílají na {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Vzdálené API pro přepis odpovědělo něčím, co Yogurt neumí přečíst: {reason}",
+  "The remote transcription API can’t be reached.": "Vzdálené API pro přepis není dostupné.",
+  "The remote transcription API rejected the key.": "Vzdálené API pro přepis odmítlo klíč.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Tato adresa není šifrovaná: zvuk i klíč lze po cestě přečíst.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Přepisuje pomocí vašeho serveru pro převod řeči na text přes API ve stylu OpenAI.",
+  "Transcription": "Přepis",
+  "Use a remote transcription API": "Používat vzdálené API pro přepis",
+  "Waiting for the remote transcription API": "Čeká se na vzdálené API pro přepis",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Když API není dostupné nebo neodpovídá, přepisuje tento Mac.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Když API není dostupné nebo neodpovídá, přepisuje tento počítač.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt nemohl změnit nastavení přepisu."
 }

@@ -45,6 +45,7 @@ describe('Mac text', () => {
     'Uses the Claude Code app on this Mac with your Claude account. Yogurt never sees your sign-in.',
     'Uses the Codex app on this Mac with your ChatGPT account. Yogurt never sees your sign-in.',
     'Uses {name} on this Mac. Nothing leaves it.',
+    'When the API can’t be reached or doesn’t answer, this Mac transcribes instead.',
     'Written on this Mac because {name} couldn’t be reached.',
     'Yogurt can’t answer this on this Mac yet. It needs the notes model, which was removed. Once you download it again, Yogurt will answer this question.',
     'Yogurt needs a Mac with at least 8 GB of memory.',

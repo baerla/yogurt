@@ -1378,5 +1378,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Et brugerinterview eller en brugertest for at lære, hvordan folk arbejder, og hvad de har brug for. Ikke salg eller ansættelse.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Et team planlægger et projekt eller en sprint: mål, omfang, tidsplan og risici.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Et team ser tilbage på afsluttet arbejde: hvad der gik godt, hvad der ikke gjorde, og hvad der skal ændres.",
-  "Use words or phrases of up to {limit} characters.": "Brug ord eller udtryk på højst {limit} tegn."
+  "Use words or phrases of up to {limit} characters.": "Brug ord eller udtryk på højst {limit} tegn.",
+  "Enter a model.": "Angiv en model.",
+  "Local fallback": "Lokal reserve",
+  "Meeting audio, names and custom words go to this address.": "Mødelyd, navne og egne ord sendes til denne adresse.",
+  "Meeting audio, names and custom words go to {address}.": "Mødelyd, navne og egne ord sendes til {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Den eksterne transskriptions-API svarede med noget, Yogurt ikke kan læse: {reason}",
+  "The remote transcription API can’t be reached.": "Den eksterne transskriptions-API kan ikke nås.",
+  "The remote transcription API rejected the key.": "Den eksterne transskriptions-API afviste nøglen.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Adressen er ikke krypteret: lyden og din nøgle kan læses undervejs.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transskriberer med din egen tale-til-tekst-server via en API i OpenAI-stil.",
+  "Transcription": "Transskription",
+  "Use a remote transcription API": "Brug en ekstern transskriptions-API",
+  "Waiting for the remote transcription API": "Venter på den eksterne transskriptions-API",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Når API’en ikke kan nås eller ikke svarer, transskriberer denne Mac i stedet.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Når API’en ikke kan nås eller ikke svarer, transskriberer denne pc i stedet.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt kunne ikke ændre transskriptionsindstillingerne."
 }

@@ -66,6 +66,12 @@ export type YogurtApi = {
     /** a model listed as not on this computer: downloaded on its own; false if it is not one Yogurt would use here */
     download(id: string): Promise<boolean>
   }
+  /** Settings → Models → Transcription: a speech-to-text API of the person's own */
+  remoteAsr: {
+    state(): Promise<import('./remoteAsr').RemoteAsrState>
+    /** tests the server before saving it */
+    save(choice: import('./remoteAsr').RemoteAsrInput): Promise<import('./remoteAsr').RemoteAsrResult>
+  }
   /** Settings → Models → AI model: this computer's model, or another AI the person picked */
   notesAi: {
     /** what is chosen, and what this computer offers (looked for each time) */

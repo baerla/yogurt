@@ -1333,5 +1333,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Felhasználói interjú vagy használhatósági teszt: hogyan dolgoznak az emberek, és mire van szükségük. Nem értékesítés vagy felvétel.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Egy csapat projektet vagy sprintet tervez: célok, terjedelem, ütemterv és kockázatok.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Egy csapat visszatekint a befejezett munkára: mi ment jól, mi nem, és min változtassanak.",
-  "Use words or phrases of up to {limit} characters.": "Legfeljebb {limit} karakteres szavakat vagy kifejezéseket használjon."
+  "Use words or phrases of up to {limit} characters.": "Legfeljebb {limit} karakteres szavakat vagy kifejezéseket használjon.",
+  "Enter a model.": "Adj meg egy modellt.",
+  "Local fallback": "Helyi tartalék",
+  "Meeting audio, names and custom words go to this address.": "A megbeszélések hangja, a nevek és az egyéni szavak erre a címre kerülnek.",
+  "Meeting audio, names and custom words go to {address}.": "A megbeszélések hangja, a nevek és az egyéni szavak ide kerülnek: {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "A távoli átírási API olyat válaszolt, amit a Yogurt nem tud elolvasni: {reason}",
+  "The remote transcription API can’t be reached.": "A távoli átírási API nem érhető el.",
+  "The remote transcription API rejected the key.": "A távoli átírási API elutasította a kulcsot.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Ez a cím nincs titkosítva: a hang és a kulcsod útközben elolvasható.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "A saját beszédfelismerő szervereddel ír át, OpenAI-stílusú API-n keresztül.",
+  "Transcription": "Átírás",
+  "Use a remote transcription API": "Távoli átírási API használata",
+  "Waiting for the remote transcription API": "Várakozás a távoli átírási API-ra",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Ha az API nem érhető el vagy nem válaszol, ez a Mac végzi az átírást.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Ha az API nem érhető el vagy nem válaszol, ez a PC végzi az átírást.",
+  "Yogurt couldn’t change the transcription settings.": "A Yogurt nem tudta módosítani az átírás beállításait."
 }

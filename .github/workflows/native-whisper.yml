@@ -44,6 +44,8 @@ concurrency:
 
 jobs:
   build:
+    # off on this branch: no Windows or Linux builds
+    if: false
     strategy:
       fail-fast: false
       matrix:
@@ -220,6 +222,8 @@ jobs:
 
   # The Linux build on a newer Ubuntu, and the Windows build on the older Windows Server
   elsewhere:
+    # off on this branch: no Windows or Linux builds
+    if: false
     needs: build
     strategy:
       fail-fast: false

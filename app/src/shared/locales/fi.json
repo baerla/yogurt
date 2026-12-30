@@ -1384,5 +1384,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "Käyttäjähaastattelu tai käytettävyystesti: miten ihmiset työskentelevät ja mitä he tarvitsevat. Ei myyntiä tai rekrytointia.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Tiimi suunnittelee projektia tai sprinttiä: tavoitteet, laajuus, aikataulu ja riskit.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Tiimi katsoo taakse valmiiseen työhön: mikä meni hyvin, mikä ei ja mitä muutetaan.",
-  "Use words or phrases of up to {limit} characters.": "Käytä enintään {limit} merkin sanoja tai ilmauksia."
+  "Use words or phrases of up to {limit} characters.": "Käytä enintään {limit} merkin sanoja tai ilmauksia.",
+  "Enter a model.": "Anna malli.",
+  "Local fallback": "Paikallinen varavaihtoehto",
+  "Meeting audio, names and custom words go to this address.": "Kokousten ääni, nimet ja omat sanat lähetetään tähän osoitteeseen.",
+  "Meeting audio, names and custom words go to {address}.": "Kokousten ääni, nimet ja omat sanat lähetetään osoitteeseen {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Etälitterointirajapinta vastasi jotain, mitä Yogurt ei osaa lukea: {reason}",
+  "The remote transcription API can’t be reached.": "Etälitterointirajapintaan ei saada yhteyttä.",
+  "The remote transcription API rejected the key.": "Etälitterointirajapinta hylkäsi avaimen.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Osoitetta ei ole salattu: ääni ja avaimesi voidaan lukea matkalla.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Litteroi omalla puheentunnistuspalvelimellasi OpenAI-tyylisen rajapinnan kautta.",
+  "Transcription": "Litterointi",
+  "Use a remote transcription API": "Käytä etälitterointirajapintaa",
+  "Waiting for the remote transcription API": "Odotetaan etälitterointirajapintaa",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "Kun rajapintaan ei saada yhteyttä tai se ei vastaa, tämä Mac litteroi.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "Kun rajapintaan ei saada yhteyttä tai se ei vastaa, tämä PC litteroi.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt ei voinut muuttaa litterointiasetuksia."
 }

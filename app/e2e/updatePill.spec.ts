@@ -2,6 +2,7 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { SHARING_ENABLED } from '../src/shared/features'
 
 async function launch(root = mkdtempSync(join(tmpdir(), 'yogurt-update-')), version = '9.9.9') {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
@@ -38,7 +39,7 @@ test('The corner button opens the approved menu by keyboard and offers a ready u
       await page.keyboard.press(key)
       await expect(menu.getByRole('menuitem')).toHaveText([
         /What's new/, 'Star us on GitHub', 'Join Discord', 'iOS and Watch beta', /Keyboard shortcuts/,
-        'Send feedback', 'Shared links', /Trash/, /Settings/, 'Restart to update · 9.9.9',
+        'Send feedback', ...SHARING_ENABLED ? ['Shared links'] : [], /Trash/, /Settings/, 'Restart to update · 9.9.9',
       ])
       await expect(badge).toBeVisible()
       await expect(tip).toBeHidden()
@@ -66,7 +67,7 @@ test('The corner button opens the approved menu by keyboard and offers a ready u
     await expect(badge).toHaveCount(0)
     await expect(menu).toHaveCount(0)
     await button.click()
-    await expect(menu.getByRole('menuitem')).toHaveCount(9)
+    await expect(menu.getByRole('menuitem')).toHaveCount(SHARING_ENABLED ? 9 : 8)
     const news = menu.getByRole('menuitem', { name: "What's new", exact: true })
     await expect(news.locator('.corner-row-dot')).toBeVisible()
     await expect(badge).toHaveCount(0)

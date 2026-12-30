@@ -1381,5 +1381,20 @@
   "A user interview or usability test, to learn how people work and what they need. Not selling or hiring.": "En användarintervju eller ett användbarhetstest för att lära sig hur människor arbetar och vad de behöver. Inte försäljning eller rekrytering.",
   "A team plans a project or sprint: goals, scope, timeline and risks.": "Ett team planerar ett projekt eller en sprint: mål, omfattning, tidsplan och risker.",
   "A team looks back at finished work: what went well, what didn’t and what to change.": "Ett team ser tillbaka på avslutat arbete: vad som gick bra, vad som inte gjorde det och vad som ska ändras.",
-  "Use words or phrases of up to {limit} characters.": "Använd ord eller fraser på högst {limit} tecken."
+  "Use words or phrases of up to {limit} characters.": "Använd ord eller fraser på högst {limit} tecken.",
+  "Enter a model.": "Ange en modell.",
+  "Local fallback": "Lokal reserv",
+  "Meeting audio, names and custom words go to this address.": "Mötesljud, namn och egna ord skickas till den här adressen.",
+  "Meeting audio, names and custom words go to {address}.": "Mötesljud, namn och egna ord skickas till {address}.",
+  "The remote transcription API answered with something Yogurt can’t read: {reason}": "Det externa transkriberings-API:et svarade med något Yogurt inte kan läsa: {reason}",
+  "The remote transcription API can’t be reached.": "Det externa transkriberings-API:et går inte att nå.",
+  "The remote transcription API rejected the key.": "Det externa transkriberings-API:et avvisade nyckeln.",
+  "This address isn’t encrypted: the audio and your key can be read on the way.": "Adressen är inte krypterad: ljudet och din nyckel kan läsas på vägen.",
+  "Transcribes with your own speech-to-text server, through an OpenAI-style API.": "Transkriberar med din egen tal-till-text-server via ett API i OpenAI-stil.",
+  "Transcription": "Transkribering",
+  "Use a remote transcription API": "Använd ett externt transkriberings-API",
+  "Waiting for the remote transcription API": "Väntar på det externa transkriberings-API:et",
+  "When the API can’t be reached or doesn’t answer, this Mac transcribes instead.": "När API:et inte går att nå eller inte svarar transkriberar den här Macen i stället.",
+  "When the API can’t be reached or doesn’t answer, this PC transcribes instead.": "När API:et inte går att nå eller inte svarar transkriberar den här datorn i stället.",
+  "Yogurt couldn’t change the transcription settings.": "Yogurt kunde inte ändra transkriberingsinställningarna."
 }
