@@ -5,6 +5,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { NoteView, Person } from '../src/shared/types'
+import { SHARING_ENABLED } from '../src/shared/features'
 
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
@@ -120,7 +121,7 @@ test('Share beside the meeting controls offers explicit copy choices and Downloa
     await finished(app, page)
     await expect(page.locator('#workspace-note-actions').getByTestId('share-button')).toHaveText('Share')
     await page.getByTestId('share-button').click()
-    await expect(page.getByTestId('share-menu').getByRole('menuitem')).toHaveText(['Create link…', /^Copy summary/, /^Copy my notes/, /^Copy transcript/, 'Download a copy…'])
+    await expect(page.getByTestId('share-menu').getByRole('menuitem')).toHaveText([...SHARING_ENABLED ? ['Create link…'] : [], /^Copy summary/, /^Copy my notes/, /^Copy transcript/, 'Download a copy…'])
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('share-menu')).toHaveCount(0)
     await page.getByTestId('share-button').click()

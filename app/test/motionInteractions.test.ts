@@ -32,6 +32,9 @@ import { Agenda } from '../src/renderer/src/components/Agenda'
 import { FinishSetup } from '../src/renderer/src/components/FinishSetup'
 import { Onboarding } from '../src/renderer/src/screens/Onboarding'
 
+// switched off in this build (shared/features.ts): these cover the feature itself
+vi.mock('../src/shared/features', () => ({ SHARING_ENABLED: true }))
+
 vi.mock('react', async original => ({
   ...await original<typeof import('react')>(), useState: vi.fn(), useRef: vi.fn(), useEffect: vi.fn(), useLayoutEffect: vi.fn(),
   useCallback: (callback: unknown) => callback, useContext: vi.fn(), useId: () => 'fixture-menu',

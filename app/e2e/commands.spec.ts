@@ -3,6 +3,7 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { SHARING_ENABLED } from '../src/shared/features'
 
 async function launch(env: Record<string, string> = {}) {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
@@ -193,8 +194,10 @@ test('the command palette opens pages and folders and changes appearance and set
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('trash-page')).toBeVisible()
     await expect(page.getByTestId('search')).toHaveCount(0)
-    await command('Shared links', 'shared-links')
-    await expect(page.getByTestId('shared-links-page')).toBeVisible()
+    if (SHARING_ENABLED) {
+      await command('Shared links', 'shared-links')
+      await expect(page.getByTestId('shared-links-page')).toBeVisible()
+    }
     await page.keyboard.press('ControlOrMeta+3')
     await expect(page.getByTestId('trash-page')).toBeVisible()
   } finally { await app.close() }

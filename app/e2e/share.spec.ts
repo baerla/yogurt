@@ -3,6 +3,7 @@ import { expectBesideAsk } from './toastPosition'
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { SHARING_ENABLED } from '../src/shared/features'
 
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
@@ -71,17 +72,20 @@ test('Share opens one menu for the link dialog, text and HTML notes, transcript,
     await expect(page.getByTestId('share-group').getByRole('button')).toHaveCount(1)
     await trigger.locator('svg').click()
     const menu = page.getByRole('menu', { name: 'Share', exact: true })
-    await expect(menu.getByRole('separator')).toHaveCount(2)
-    await expect(menu.getByRole('menuitem')).toHaveText(['Create link…', /^Copy summary/, /^Copy my notes/, /^Copy transcript/, 'Download a copy…'])
-    await page.getByTestId('share-create-link').click()
-    const dialog = page.getByRole('dialog', { name: 'Create link', exact: true })
-    await expect(dialog).toBeVisible()
-    await expect(dialog.getByTestId('share-action')).toBeEnabled()
-    await expect(page.getByTestId('share-menu')).toHaveCount(0)
-    await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true)
-    await page.keyboard.press('Escape')
-    await expect(dialog).toHaveCount(0)
-    await expect(trigger).toBeFocused()
+    await expect(menu.getByRole('separator')).toHaveCount(SHARING_ENABLED ? 2 : 1)
+    await expect(menu.getByRole('menuitem')).toHaveText([...SHARING_ENABLED ? ['Create link…'] : [], /^Copy summary/, /^Copy my notes/, /^Copy transcript/, 'Download a copy…'])
+    // share links are off in this build (src/shared/features.ts): no dialog to open
+    if (SHARING_ENABLED) {
+      await page.getByTestId('share-create-link').click()
+      const dialog = page.getByRole('dialog', { name: 'Create link', exact: true })
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByTestId('share-action')).toBeEnabled()
+      await expect(page.getByTestId('share-menu')).toHaveCount(0)
+      await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toHaveCount(0)
+      await expect(trigger).toBeFocused()
+    } else await page.keyboard.press('Escape')
 
     await trigger.locator('svg').click()
     await page.getByTestId('share-copy-summary').click()
@@ -109,12 +113,12 @@ test('Share opens one menu for the link dialog, text and HTML notes, transcript,
     // the keyboard: the menu opens on Enter, arrows move, Escape closes and gives focus back
     await page.getByTestId('share-button').focus()
     await page.keyboard.press('Enter')
-    await expect(page.getByTestId('share-create-link')).toBeFocused()
+    await expect(page.getByTestId(SHARING_ENABLED ? 'share-create-link' : 'share-copy-summary')).toBeFocused()
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       await page.screenshot({ path: info.outputPath(`brand-share-${colorScheme}.png`) })
     }
-    await page.keyboard.press('ArrowDown')
+    if (SHARING_ENABLED) await page.keyboard.press('ArrowDown')
     await expect(page.getByTestId('share-copy-summary')).toBeFocused()
     await expect(page.getByTestId('share-copy-notes')).toBeDisabled()
     await page.keyboard.press('ArrowDown')
@@ -266,7 +270,8 @@ test('empty copy choices are disabled and a failed copy never signals success', 
       await expect(page.getByTestId(id)).toBeDisabled()
       await expect(page.getByTestId(id).locator('small')).toHaveCount(0)
     }
-    await expect(page.getByTestId('share-create-link')).toBeFocused()
+    // focus starts on the first choice that can be used: without share links that is Download, the last one
+    await expect(page.getByTestId(SHARING_ENABLED ? 'share-create-link' : 'share-export')).toBeFocused()
     await page.keyboard.press('ArrowDown')
     await expect(page.getByTestId('share-copy-summary')).toBeFocused()
     await page.keyboard.press('ArrowDown')
