@@ -229,6 +229,25 @@ pub fn dictation_target() -> DictationTarget {
     }
 }
 
+/// The window in front and the control with the keyboard in it, to tell whether either has changed.
+pub struct Focus(windows::Win32::Foundation::HWND, Option<windows::Win32::UI::Accessibility::IUIAutomationElement>);
+
+impl Focus {
+    pub fn current() -> Self {
+        let window = unsafe { windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow() };
+        Focus(window, crate::wincalls::automation(250).and_then(|uia| unsafe { uia.GetFocusedElement() }).ok())
+    }
+
+    pub fn is_current(&self) -> bool {
+        let now = Self::current();
+        self.0 == now.0 && match (&self.1, &now.1) {
+            (Some(then), Some(now)) => crate::wincalls::automation(250)
+                .and_then(|uia| unsafe { uia.CompareElements(then, now) }).is_ok_and(|same| same.as_bool()),
+            (then, now) => then.is_none() && now.is_none(),
+        }
+    }
+}
+
 #[cfg(test)]
 #[test]
 fn password_and_unreadable_controls_suppress_delivery() {
@@ -265,6 +284,17 @@ pub fn paste() -> bool {
     };
     let none = KEYBD_EVENT_FLAGS(0);
     let inputs = [key(VK_CONTROL, none), key(VK_V, none), key(VK_V, KEYEVENTF_KEYUP), key(VK_CONTROL, KEYEVENTF_KEYUP)];
+    unsafe { SendInput(&inputs, std::mem::size_of::<INPUT>() as i32) as usize == inputs.len() }
+}
+
+/// Enter in the app in front, after a dictation's paste, when the person asked for it.
+pub fn enter() -> bool {
+    use windows::Win32::UI::Input::KeyboardAndMouse::{SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYBD_EVENT_FLAGS, KEYEVENTF_KEYUP, VK_RETURN};
+    let key = |flags: KEYBD_EVENT_FLAGS| INPUT {
+        r#type: INPUT_KEYBOARD,
+        Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VK_RETURN, dwFlags: flags, ..Default::default() } },
+    };
+    let inputs = [key(KEYBD_EVENT_FLAGS(0)), key(KEYEVENTF_KEYUP)];
     unsafe { SendInput(&inputs, std::mem::size_of::<INPUT>() as i32) as usize == inputs.len() }
 }
 

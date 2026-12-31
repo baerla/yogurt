@@ -18,6 +18,7 @@ export type DictationSettings = {
   playSounds: boolean
   pasteAutomatically: boolean
   restoreClipboard: boolean
+  pressEnter: boolean
   /** Mac: other apps are muted while the mic listens (needs call audio access) */
   muteOthers: boolean
   /** the pill shows the words while they are said */

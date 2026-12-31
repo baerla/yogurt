@@ -1095,6 +1095,8 @@
   "Allow Accessibility to paste into other apps.": "اسمح بإمكانية الوصول للصق في التطبيقات الأخرى.",
   "Restore clipboard": "استعادة الحافظة",
   "After pasting, put back what was on the clipboard.": "بعد اللصق، أعد محتوى الحافظة السابق.",
+  "Press Enter after pasting": "اضغط Enter بعد اللصق",
+  "Sends your words right away in messengers and search fields.": "يرسل كلماتك فورًا في المحادثات وحقول البحث.",
   "Starts in {time}": "يبدأ خلال {time}",
   "Starts with call": "يبدأ مع المكالمة",
   "Don't start automatically": "عدم البدء تلقائيًا",

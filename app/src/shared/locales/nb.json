@@ -1035,6 +1035,8 @@
   "Allow Accessibility to paste into other apps.": "Tillat Tilgjengelighet for å lime inn i andre apper.",
   "Restore clipboard": "Gjenopprett utklippstavlen",
   "After pasting, put back what was on the clipboard.": "Sett tilbake det forrige innholdet på utklippstavlen etter innliming.",
+  "Press Enter after pasting": "Trykk Enter etter innliming",
+  "Sends your words right away in messengers and search fields.": "Sender ordene dine med en gang i chatter og søkefelt.",
   "Starts in {time}": "Starter om {time}",
   "Starts with call": "Starter med samtalen",
   "Don't start automatically": "Ikke start automatisk",

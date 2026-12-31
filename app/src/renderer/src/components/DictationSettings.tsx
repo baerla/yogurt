@@ -94,6 +94,17 @@ export function DictationSettings({ page = 'main' }: { page?: 'main' | 'options'
           <span className="settings-toggle-knob" />
         </SettingsToggle>
       </div>
+      <div className="settings-row">
+        <div className="settings-row-copy">
+          <span className="settings-label" id="dictation-enter-label">{t('Press Enter after pasting')}</span>
+          <SettingsInfo id="dictation-enter-description">{t('Sends your words right away in messengers and search fields.')}</SettingsInfo>
+        </div>
+        <SettingsToggle data-testid="dictation-press-enter" disabled={!s.on || !s.pasteAutomatically || !s.canPaste} role="switch" aria-checked={s.pressEnter}
+          aria-labelledby="dictation-enter-label" aria-describedby="dictation-enter-description" className="settings-toggle"
+          onClick={() => window.yogurt.dictation.set({ pressEnter: !s.pressEnter }).then(setS)}>
+          <span className="settings-toggle-knob" />
+        </SettingsToggle>
+      </div>
       {/* shared with meetings, so they stay shown, but greyed out like the rest while dictation is off */}
       <SpokenSetting disabled={!s.on} description={t('The same language is used for meeting transcripts.')} />
       <div className="settings-row">

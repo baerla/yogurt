@@ -1008,6 +1008,8 @@
   "Allow Accessibility to paste into other apps.": "Engedélyezze a Kisegítő lehetőségeket a más appokba való beillesztéshez.",
   "Restore clipboard": "Vágólap visszaállítása",
   "After pasting, put back what was on the clipboard.": "Beillesztés után visszaállítja a vágólap korábbi tartalmát.",
+  "Press Enter after pasting": "Enter lenyomása beillesztés után",
+  "Sends your words right away in messengers and search fields.": "Csevegésekben és keresőmezőkben azonnal elküldi a szavait.",
   "Starts in {time}": "Indulás {time} múlva",
   "Starts with call": "A hívással indul",
   "Don't start automatically": "Ne induljon automatikusan",

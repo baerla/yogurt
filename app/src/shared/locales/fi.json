@@ -1041,6 +1041,8 @@
   "Allow Accessibility to paste into other apps.": "Salli Käyttöapu, jotta voit liittää muihin appeihin.",
   "Restore clipboard": "Palauta leikepöytä",
   "After pasting, put back what was on the clipboard.": "Palauta leikepöydän aiempi sisältö liittämisen jälkeen.",
+  "Press Enter after pasting": "Paina Enter liittämisen jälkeen",
+  "Sends your words right away in messengers and search fields.": "Lähettää sanasi heti keskusteluissa ja hakukentissä.",
   "Starts in {time}": "Alkaa {time} kuluttua",
   "Starts with call": "Alkaa puhelun alkaessa",
   "Don't start automatically": "Älä aloita automaattisesti",

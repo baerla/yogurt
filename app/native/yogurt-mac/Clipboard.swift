@@ -26,13 +26,25 @@ enum DictationTarget {
         return nil
     }
 
-    private static func focusedControl() -> Self? {
+    private static func focusedElement() -> AXUIElement? {
         let system = AXUIElementCreateSystemWide()
         AXUIElementSetMessagingTimeout(system, 0.25)
         var focused: CFTypeRef?
         let status = AXUIElementCopyAttributeValue(system, kAXFocusedUIElementAttribute as CFString, &focused)
         guard status == .success, let focused, CFGetTypeID(focused) == AXUIElementGetTypeID() else { return nil }
-        let field = focused as! AXUIElement
+        return (focused as! AXUIElement)
+    }
+
+    /// The window in front and the control with the keyboard in it, to tell whether either has changed. A terminal or
+    /// web view that reports no control is told apart by its window alone.
+    static func focusIdentity() -> AnyHashable {
+        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
+        let front = windows?.first { $0[kCGWindowLayer as String] as? Int == 0 }?[kCGWindowNumber as String] as? Int
+        return [front.map { AnyHashable($0) }, focusedElement().map { AnyHashable($0) }]
+    }
+
+    private static func focusedControl() -> Self? {
+        guard let field = focusedElement() else { return nil }
         AXUIElementSetMessagingTimeout(field, 0.25)
         func attribute(_ name: String, _ value: inout CFTypeRef?) -> AXError {
             AXUIElementCopyAttributeValue(field, name as CFString, &value)
@@ -107,9 +119,20 @@ func sendPasteShortcut() -> Bool {
     return true
 }
 
-func dictationClipboard(_ board: NSPasteboard, automatic: Bool, pasteAutomatically: Bool, restoreClipboard: Bool) -> DictationClipboardStatus {
+func sendEnterKey() {
+    let src = CGEventSource(stateID: .privateState)
+    for isDown in [true, false] {
+        guard let key = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(kVK_Return), keyDown: isDown) else { return }
+        // no modifiers: with Shift or Command this would not be a plain Enter
+        key.flags = []
+        key.post(tap: .cghidEventTap)
+        usleep(8_000)
+    }
+}
+
+func dictationClipboard(_ board: NSPasteboard, automatic: Bool, pasteAutomatically: Bool, restoreClipboard: Bool, pressEnter: Bool) -> DictationClipboardStatus {
     guard let line = readLine(), let text = try? JSONDecoder().decode(String.self, from: Data(line.utf8)) else { return .failed }
-    return withDictationClipboard(board, text: text, automatic: automatic, pasteAutomatically: pasteAutomatically, restoreClipboard: restoreClipboard, target: DictationTarget.current, approve: { willPaste in
+    return withDictationClipboard(board, text: text, automatic: automatic, pasteAutomatically: pasteAutomatically, restoreClipboard: restoreClipboard, pressEnter: pressEnter, target: DictationTarget.current, approve: { willPaste in
         if willPaste { waitForPasteModifiers() }
         print(willPaste ? "paste" : "copy")
         fflush(stdout)
@@ -122,9 +145,11 @@ func dictationClipboard(_ board: NSPasteboard, automatic: Bool, pasteAutomatical
 }
 
 func withDictationClipboard(_ board: some DictationPasteboard, text: String, automatic: Bool,
-                            pasteAutomatically: Bool = true, restoreClipboard: Bool = false,
+                            pasteAutomatically: Bool = true, restoreClipboard: Bool = false, pressEnter: Bool = false,
                             target: () -> DictationTarget, approve: (Bool) -> Bool, paste: () -> Bool,
-                            pasted: () -> Void = {}, settle: () -> Void = { usleep(500_000) }) -> DictationClipboardStatus {
+                            pasted: () -> Void = {}, settle: () -> Void = { usleep(500_000) },
+                            enter: () -> Void = sendEnterKey, focusIdentity: () -> AnyHashable = DictationTarget.focusIdentity,
+                            beforeEnter: () -> Void = { usleep(100_000) }) -> DictationClipboardStatus {
     let previous = board.changeCount
     let initial = automatic ? target() : .copyOnly
     guard initial != .protected else { return .protected }
@@ -169,8 +194,15 @@ func withDictationClipboard(_ board: some DictationPasteboard, text: String, aut
         let focused = target()
         if focused == .protected { rollBack(); return .protected }
         guard stillOwns() else { return .failed }
+        // where the paste goes, so that Enter cannot go anywhere else
+        let pastedInto = pressEnter ? focusIdentity() : nil
         if focused == .editable && paste() {
             pasted()
+            if pressEnter {
+                // the app takes the text in first; focus that has moved since gets no Enter
+                beforeEnter()
+                if target() == .editable && focusIdentity() == pastedInto { enter() }
+            }
             if restoreClipboard, saved != nil {
                 // shortcut: shortcut paste has no read receipt; allow 500 ms, revisit if a target reads later.
                 settle()

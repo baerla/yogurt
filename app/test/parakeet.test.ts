@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asrKillSwitch, garbageSignal, garbageWatch, GARBAGE_CHUNKS, judgeable, shortAndUnsure, PARAKEET_LANGUAGES, PARAKEET_MAX_PASS_S, parakeetCovers, needsWhisper, parakeetPasses, parakeetSegments, type ParakeetToken } from '../src/main/asr/parakeet'
+import { asrKillSwitch, garbageSignal, garbageWatch, GARBAGE_CHUNKS, judgeable, shortAndUnsure, PARAKEET_LANGUAGES, PARAKEET_MAX_PASS_S, parakeetCovers, needsWhisper, ownTokens, parakeetParts, parakeetReads, parakeetSegments, textSpan, type ParakeetToken } from '../src/main/asr/parakeet'
 import { engineFor } from '../src/main/asr/routes'
 import { wholeSegments } from '../src/main/asr/transcribe'
 import { chunker, type Chunk } from '../src/main/asr/chunker'
@@ -148,7 +148,7 @@ describe('how much audio Parakeet gets at once', () => {
   const noise = (seconds: number) => Float32Array.from({ length: seconds * 16000 }, (_, i) => Math.sin(i / 7) * 0.3)
   it('15 s or less goes in one pass', () => {
     expect(PARAKEET_MAX_PASS_S).toBe(15)
-    const one = parakeetPasses(noise(15))
+    const one = parakeetParts(noise(15))
     expect(one).toHaveLength(1)
     expect(one[0]).toMatchObject({ offset: 0 })
     expect(one[0].samples.length).toBe(15 * 16000)
@@ -157,7 +157,7 @@ describe('how much audio Parakeet gets at once', () => {
     const x = noise(40)
     // a pause from 13.5 s to 13.9 s
     x.fill(0, 13.5 * 16000, 13.9 * 16000)
-    const passes = parakeetPasses(x)
+    const passes = parakeetParts(x)
     expect(passes.length).toBeGreaterThanOrEqual(3)
     for (const p of passes) expect(p.samples.length).toBeLessThanOrEqual(15 * 16000)
     expect(passes[1].offset / 16000).toBeGreaterThanOrEqual(13.5)
@@ -170,7 +170,7 @@ describe('how much audio Parakeet gets at once', () => {
     // "…moved by a week." (and 15.3 s as "…a week. And then I'm not sure."). Even passes keep the last one about as
     // long as the others.
     for (const seconds of [15.3, 15.6, 16, 29.5, 31, 46]) {
-      const passes = parakeetPasses(noise(seconds))
+      const passes = parakeetParts(noise(seconds))
       expect(passes.length).toBe(Math.ceil(seconds / 15))
       for (const p of passes) expect(p.samples.length).toBeLessThanOrEqual(15 * 16000)
       expect(passes.at(-1)!.samples.length / 16000).toBeGreaterThanOrEqual(6.5)
@@ -194,5 +194,56 @@ describe('the bigger whisper next to Parakeet', () => {
     expect(needsWhisper('ja', 'en-US')).toBe(true)
     expect(needsWhisper('multi', 'en-US')).toBe(false)
     expect(needsWhisper('multi', 'ja-JP')).toBe(true)
+  })
+})
+
+describe('a long take, read in overlapping parts', () => {
+  const t = (text: string, start: number): ParakeetToken => ({ text, start, end: start + 0.2, logprob: -0.01 })
+
+  it('is one read up to 15 s', () => {
+    expect(parakeetReads(new Float32Array(15 * 16000))).toMatchObject([{ offset: 0, from: 0, to: Infinity }])
+  })
+  it('hears 2 s either side of each part, in reads of 15 s at most, and the parts leave no gap', () => {
+    for (const seconds of [15.1, 30, 47, 600]) {
+      const samples = new Float32Array(Math.round(seconds * 16000))
+      const reads = parakeetReads(samples)
+      expect(reads[0].from).toBe(0)
+      expect(reads.at(-1)!.to).toBe(Infinity)
+      reads.forEach((r, i) => {
+        expect(r.samples.length).toBeLessThanOrEqual(15 * 16000)
+        expect(r.offset).toBe(Math.max(0, r.from - 2 * 16000))
+        if (i) expect(r.from).toBe(reads[i - 1].to)
+      })
+    }
+  })
+  it('keeps the words that begin in its part, whole', () => {
+    const tokens = [t('▁not', 0.5), t('▁fin', 1.9), t('ished', 2.1), t('▁yet', 2.5), t('.', 2.7), t('▁Then', 9)]
+    expect(ownTokens(tokens, 1, 5, { word: ' not', end: 0.7 }).tokens.map((x) => x.text)).toEqual(['▁fin', 'ished', '▁yet', '.'])
+  })
+  const kept = (word: string, start: number) => ({ word, start, end: start + 0.2 })
+  const words = (some: ParakeetToken[]) => some.map((x) => x.text)
+
+  it('drops a first word that is the audio of the last one kept', () => {
+    const tokens = [t('▁the', 2.01), t('▁features', 2.4)]
+    expect(words(ownTokens(tokens, 2, 5, kept(' The,', 1.95)).tokens)).toEqual(['▁features'])
+    expect(words(ownTokens(tokens, 2, 5, kept(' a', 1.95)).tokens)).toEqual(['▁features'])
+    expect(ownTokens(tokens, 2, 5, kept(' of', 1.7)).tokens).toHaveLength(2)
+  })
+  it('keeps a word the earlier read put after the cut and this one before it', () => {
+    const tokens = [t('▁is', 1.4), t('▁not', 1.9), t('▁done', 2.3)]
+    expect(words(ownTokens(tokens, 2, 5, kept(' is', 1.4)).tokens)).toEqual(['▁not', '▁done'])
+  })
+  it('keeps a word that was really said twice across the cut', () => {
+    const tokens = [t('▁sehr', 1.7), t('▁sehr', 2.2), t('▁gut', 2.6)]
+    expect(words(ownTokens(tokens, 2, 5, kept(' sehr,', 1.7)).tokens)).toEqual(['▁sehr', '▁gut'])
+  })
+  it('keeps a number written after a lone space apart from the word before', () => {
+    expect(parakeetSegments([t('▁at', 0), t('▁', 0.4), t('10', 0.5)])[0].text).toBe(' at 10')
+  })
+  it("takes the same words from the read's own text, with its spacing", () => {
+    const text = 'Meet at 10 then go.'
+    const own = ownTokens([t('▁Meet', 0), t('▁at', 1), t('10', 1.5), t('▁then', 3), t('▁go', 4), t('.', 4.2)], 1, 3.5)
+    expect(textSpan(text, own.skippedChars, own.keptChars)).toBe('at 10 then')
+    expect(textSpan(text, 0, 0)).toBe('')
   })
 })

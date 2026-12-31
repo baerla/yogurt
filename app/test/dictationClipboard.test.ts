@@ -183,3 +183,28 @@ it('gives up on a helper that never answers, and stops it', async () => {
   expect(kill).toHaveBeenCalled()
   expect(await result).toBe('failed')
 })
+
+it('asks the helper to press Enter only for an automatic paste', async () => {
+  for (const [options, args] of [
+    [{ pressEnter: true }, ['paste', 'enter']],
+    [{ pressEnter: true, restoreClipboard: true }, ['paste', 'restore', 'enter']],
+    [{ pressEnter: true, pasteAutomatically: false }, ['copy-only']],
+  ] as const) {
+    const child = helper()
+    const done = createDictationClipboard().paste(text, new AbortController().signal, vi.fn(), options)
+    await setImmediate()
+    expect(spawn).toHaveBeenLastCalledWith('fixture-helper', ['dictation-deliver', ...args], expect.anything())
+    child.ready('copy'); child.close(2)
+    await done
+  }
+})
+
+it('pastes without the spaces and line breaks around the words', async () => {
+  const child = helper()
+  const done = createDictationClipboard().paste('  two  words \n', new AbortController().signal, vi.fn())
+  await setImmediate()
+  expect(child.input()).toBe('"two  words"\n')
+  child.ready('copy'); child.close(2)
+  await done
+})
+

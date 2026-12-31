@@ -111,8 +111,11 @@ fn main() {
             #[cfg(windows)]
             match args.get(1).map(String::as_str) {
                 Some(mode @ ("paste" | "copy" | "copy-only")) if args.len() == 2 ||
-                    (args.len() == 3 && mode == "paste" && args[2] == "restore") => {
-                    let result = clipboard::transfer(mode != "copy", mode == "paste", args.len() == 3).unwrap_or(clipboard::Transfer::Failed);
+                    (mode == "paste" && args[2..].iter().all(|a| a == "restore" || a == "enter")) => {
+                    let has = |flag: &str| args[2..].iter().any(|a| a == flag);
+                    let result = clipboard::transfer(clipboard::Options {
+                        automatic: mode != "copy", paste_automatically: mode == "paste", restore: has("restore"), press_enter: has("enter"),
+                    }).unwrap_or(clipboard::Transfer::Failed);
                     std::process::exit(result as i32);
                 }
                 _ => std::process::exit(1),

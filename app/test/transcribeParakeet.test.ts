@@ -58,12 +58,16 @@ describe("Parakeet's reader", () => {
     expect(pk.seen[0].fields.prompt).toBeUndefined()
   })
   it('never sends more than 15 s in one pass, and puts the passes back on one clock', async () => {
-    const pk = await stub((n) => ({ duration: 15, text: n ? 'two' : 'one', tokens: [{ text: n ? '▁two.' : '▁one.', start: 1, end: 1.5, logprob: -0.01 }] }))
+    // each read hears a word 3 s in, past the 2 s it shares with the read before
+    const pk = await stub((n) => { const word = ['one.', 'two.', 'three.'][n]; return { duration: 15, text: word, tokens: [{ text: `▁${word}`, start: 3, end: 3.5, logprob: -0.01 }] } })
     const r = await createParakeetReader(pk)(chunk('them', 0, 28))
-    expect(pk.seen).toHaveLength(2)
+    expect(pk.seen).toHaveLength(3)
     for (const s of pk.seen) expect(s.samples / 16000).toBeLessThanOrEqual(15)
-    expect(r.lines.map((l) => l.text)).toEqual(['one.', 'two.'])
-    expect(r.lines[1].startMs).toBe(Math.round((pk.seen[0].samples / 16 + 1000)))
+    expect(r.lines.map((l) => l.text)).toEqual(['one.', 'two.', 'three.'])
+    expect(r.said).toBe('one. two. three.')
+    // the second read starts 2 s before the first one's part ends, about a third of the way in
+    expect(r.lines[1].startMs / 1000).toBeGreaterThan(9)
+    expect(r.lines[1].startMs / 1000).toBeLessThan(12)
   })
 })
 

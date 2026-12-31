@@ -1073,6 +1073,8 @@
   "Allow Accessibility to paste into other apps.": "Надайте дозвіл на доступність для вставлення в інші програми.",
   "Restore clipboard": "Відновлювати буфер обміну",
   "After pasting, put back what was on the clipboard.": "Після вставлення повертає попередній вміст буфера обміну.",
+  "Press Enter after pasting": "Натискати Enter після вставлення",
+  "Sends your words right away in messengers and search fields.": "Одразу надсилає ваші слова в чатах і полях пошуку.",
   "Starts in {time}": "Почнеться через {time}",
   "Starts with call": "Почнеться з викликом",
   "Don't start automatically": "Не починати автоматично",

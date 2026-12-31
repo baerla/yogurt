@@ -6,7 +6,7 @@ import { spellWords } from './words'
 import { applyDictionary, type DictionaryEntry } from '../../shared/dictionary'
 import { duckPurr, findPurr, outsidePurr } from './purr'
 import { removeStartCue, startCueMs } from './startCue'
-import { PARAKEET_MAX_PASS_S, parakeetPasses } from '../asr/parakeet'
+import { PARAKEET_MAX_PASS_S, parakeetParts } from '../asr/parakeet'
 
 export type { DictationView }
 
@@ -119,7 +119,7 @@ export function createDictation(d: {
       tail.set(chunk, at -= chunk.length)
     }
     const from = Date.now(), upTo = r.length
-    d.quick!(parakeetPasses(tail).at(-1)!.samples, r.quick.signal).then((text) => {
+    d.quick!(parakeetParts(tail).at(-1)!.samples, r.quick.signal).then((text) => {
       // read clean like the final words, so a filler never shows on the pill only to vanish from what is typed
       const words = cleanSpoken(text.replace(/\s+/g, ' ').trim(), d.english?.())
       if (run !== r || r.finishing || r.quick.signal.aborted) return

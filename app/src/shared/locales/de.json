@@ -1038,6 +1038,8 @@
   "Allow Accessibility to paste into other apps.": "Erlaube Bedienungshilfen, um in andere Apps einzufügen.",
   "Restore clipboard": "Zwischenablage wiederherstellen",
   "After pasting, put back what was on the clipboard.": "Stellt nach dem Einfügen den vorherigen Inhalt der Zwischenablage wieder her.",
+  "Press Enter after pasting": "Nach dem Einfügen Enter drücken",
+  "Sends your words right away in messengers and search fields.": "Sendet deine Worte in Chats und Suchfeldern sofort ab.",
   "Starts in {time}": "Startet in {time}",
   "Starts with call": "Startet mit Anruf",
   "Don't start automatically": "Nicht automatisch starten",

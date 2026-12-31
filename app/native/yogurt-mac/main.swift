@@ -2,7 +2,7 @@
 // Internet Accounts) through EventKit, and which apps are using the microphone (Core Audio, macOS 14+).
 // Prints JSON; errors go to stderr with exit 1.
 //   yogurt-mac display-notch         → active built-in camera housing in screen-local points, or {}
-//   yogurt-mac dictation-deliver paste|copy|copy-only [restore] → reads JSON text, checks focus, then waits for commit before writing;
+//   yogurt-mac dictation-deliver paste|copy|copy-only [restore] [enter] → reads JSON text, checks focus, then waits for commit before writing;
 //                                    prints pasted the moment its paste is sent, before putting the old clipboard back
 //   yogurt-mac dictation-sound start|done  → plays Yogurt's cue (../sounds; Purr or Glass without it) and exits when it ends
 //   yogurt-mac computer-name         → {"name":string}: the name in System Settings, or empty if unavailable
@@ -1045,9 +1045,10 @@ case "dictation-sound":
     }
   }
 case "dictation-deliver":
-  guard (args.count == 2 || (args.count == 3 && args[1] == "paste" && args[2] == "restore")),
-    ["paste", "copy", "copy-only"].contains(args[1]) else { exit(1) }
-  exit(dictationClipboard(.general, automatic: args[1] != "copy", pasteAutomatically: args[1] == "paste", restoreClipboard: args.count == 3).rawValue)
+  guard args.count >= 2, ["paste", "copy", "copy-only"].contains(args[1]),
+    args.count == 2 || (args[1] == "paste" && args.dropFirst(2).allSatisfy { ["restore", "enter"].contains($0) }) else { exit(1) }
+  exit(dictationClipboard(.general, automatic: args[1] != "copy", pasteAutomatically: args[1] == "paste",
+                          restoreClipboard: args.dropFirst(2).contains("restore"), pressEnter: args.dropFirst(2).contains("enter")).rawValue)
 case "fn-watch":
   watchFn(args.count >= 2 ? args[1] : "fn")
 case "escape-watch":
@@ -1070,5 +1071,5 @@ case "mic-devices":
 case "mic-devices-watch":
   watchMicDevices()
 default:
-  fail("usage: yogurt-mac display-notch | computer-name | calendar-status | calendar-auth | calendar-watch | calendars | events FROM TO | mic-apps | mic-watch | running-apps ID... | browser-title ID | permissions | media-auth | mic-auth | audio-auth | media-pause | media-resume ID... | mic-devices | mic-devices-watch | ax-auth | dictation-deliver paste|copy|copy-only [restore] | dictation-sound start|done | fn-watch | escape-watch | held KEYS | call-watch MS [--pid N]... ID...")
+  fail("usage: yogurt-mac display-notch | computer-name | calendar-status | calendar-auth | calendar-watch | calendars | events FROM TO | mic-apps | mic-watch | running-apps ID... | browser-title ID | permissions | media-auth | mic-auth | audio-auth | media-pause | media-resume ID... | mic-devices | mic-devices-watch | ax-auth | dictation-deliver paste|copy|copy-only [restore] [enter] | dictation-sound start|done | fn-watch | escape-watch | held KEYS | call-watch MS [--pid N]... ID...")
 }

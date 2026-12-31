@@ -1080,6 +1080,8 @@
   "Allow Accessibility to paste into other apps.": "Povolte Zpřístupnění pro vkládání do jiných aplikací.",
   "Restore clipboard": "Obnovit schránku",
   "After pasting, put back what was on the clipboard.": "Po vložení vrátí do schránky její původní obsah.",
+  "Press Enter after pasting": "Po vložení stisknout Enter",
+  "Sends your words right away in messengers and search fields.": "V chatech a vyhledávacích polích vaše slova hned odešle.",
   "Starts in {time}": "Začne za {time}",
   "Starts with call": "Začne s hovorem",
   "Don't start automatically": "Nespouštět automaticky",

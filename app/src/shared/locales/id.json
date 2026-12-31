@@ -978,6 +978,8 @@
   "Allow Accessibility to paste into other apps.": "Izinkan Aksesibilitas untuk menempel ke aplikasi lain.",
   "Restore clipboard": "Pulihkan papan klip",
   "After pasting, put back what was on the clipboard.": "Setelah menempel, kembalikan isi papan klip sebelumnya.",
+  "Press Enter after pasting": "Tekan Enter setelah menempel",
+  "Sends your words right away in messengers and search fields.": "Langsung mengirim kata-kata Anda di obrolan dan kolom pencarian.",
   "Starts in {time}": "Mulai dalam {time}",
   "Starts with call": "Mulai bersama panggilan",
   "Don't start automatically": "Jangan mulai otomatis",

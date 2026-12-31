@@ -1058,6 +1058,8 @@
   "Allow Accessibility to paste into other apps.": "Consenti l’accessibilità per incollare in altre app.",
   "Restore clipboard": "Ripristina gli appunti",
   "After pasting, put back what was on the clipboard.": "Dopo aver incollato, ripristina il contenuto precedente degli appunti.",
+  "Press Enter after pasting": "Premi Invio dopo aver incollato",
+  "Sends your words right away in messengers and search fields.": "Invia subito le tue parole nelle chat e nei campi di ricerca.",
   "Starts in {time}": "Inizia tra {time}",
   "Starts with call": "Inizia con la chiamata",
   "Don't start automatically": "Non avviare automaticamente",
