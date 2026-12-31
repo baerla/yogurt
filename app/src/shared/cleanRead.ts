@@ -9,6 +9,11 @@
 
 /** sounds that are only thinking aloud */
 const FILLERS = new Set(['um', 'umm', 'uhm', 'uh', 'uhh', 'uhhh', 'erm', 'er', 'ehh', 'hmm', 'hm', 'hmmm', 'mm', 'mmm', 'mh'])
+/**
+ * The ones that are no word in any language Yogurt reads, so they come out of speech that isn't English too.
+ * German "um" (at), "er" (he) and "mm" (millimetres) are left out.
+ */
+const ANY_LANGUAGE_FILLERS = new Set(['äh', 'ähh', 'ähm', 'öh', 'öhm', 'ehm', 'ehh', 'uh', 'uhh', 'uhhh', 'uhm', 'hm', 'hmm', 'hmmm', 'mmm'])
 /** a listener's yes: clutter inside a sentence, but the whole line can be an answer (cleanLines decides) */
 const SOFT = new Set(['mm-hmm', 'mhm', 'uh-huh'])
 /** words people stutter on: small words that carry no weight said twice. "that", "had", "is", "do" and "to" are left out, since doubling them can be grammar */
@@ -60,9 +65,12 @@ function tokenize(text: string): Token[] {
 const untokenize = (tokens: Token[]) => tokens.map((t) => t.lead + t.core + t.trail).join(' ')
 
 /** How long a filler is at `i` (0: not one). "you know" and "like" count only where they are set off as an aside. */
-function fillerAt(tokens: Token[], i: number, keepSoft: boolean): number {
+function fillerAt(tokens: Token[], i: number, keepSoft: boolean, english: boolean): number {
   const t = tokens[i], w = wordOf(t.core), prev = tokens[i - 1]
   if (t.quoted || t.lead) return 0
+  if (ANY_LANGUAGE_FILLERS.has(w) && !(w === 'uh' && wordOf(tokens[i + 1]?.core ?? '') === 'oh')) return 1
+  // the rest are English words and habits
+  if (!english) return 0
   // "uh oh" is alarm, not a filler
   if (FILLERS.has(w)) return w === 'uh' && wordOf(tokens[i + 1]?.core ?? '') === 'oh' ? 0 : 1
   // after a question, or a dash that hands over to another voice ("right? - Mm-hmm."), it is an answer
@@ -75,13 +83,13 @@ function fillerAt(tokens: Token[], i: number, keepSoft: boolean): number {
   return 0
 }
 
-function dropFillers(tokens: Token[]): Token[] {
+function dropFillers(tokens: Token[], english: boolean): Token[] {
   // a line of only mm-hmm (and fillers) is someone saying yes: it stays for the turn merge to decide
-  const keepSoft = tokens.every((t) => FILLERS.has(wordOf(t.core)) || SOFT.has(wordOf(t.core)))
+  const keepSoft = tokens.every((t) => FILLERS.has(wordOf(t.core)) || ANY_LANGUAGE_FILLERS.has(wordOf(t.core)) || SOFT.has(wordOf(t.core)))
   const out: Token[] = []
   let capNext = false
   for (let i = 0; i < tokens.length;) {
-    const n = fillerAt(tokens, i, keepSoft)
+    const n = fillerAt(tokens, i, keepSoft, english)
     if (!n) {
       const t = { ...tokens[i] }
       if (capNext && /^\p{Ll}/u.test(t.core)) capitalize(t)
@@ -94,7 +102,7 @@ function dropFillers(tokens: Token[]): Token[] {
     if (SENTENCE_END.test(end)) {
       // the filler held the end of the sentence: it moves to the word before
       if (prev && !SENTENCE_END.test(prev.trail)) prev.trail = prev.trail.replace(/,$/, '') + end.replace(/,/g, '')
-    } else if (prev?.trail.endsWith(',') && end.includes(',') && !INTERJECTIONS.has(wordOf(prev.core)) && !STARTS_CLAUSE.has(wordOf(tokens[i + n]?.core ?? ''))) {
+    } else if (english && prev?.trail.endsWith(',') && end.includes(',') && !INTERJECTIONS.has(wordOf(prev.core)) && !STARTS_CLAUSE.has(wordOf(tokens[i + n]?.core ?? ''))) {
       // the commas were only the aside's ("The cake was, you know, fine" → "The cake was fine"); one between two parts stays ("Sure, um, we can", "After lunch, you know, we left")
       prev.trail = prev.trail.slice(0, -1)
     }
@@ -148,17 +156,17 @@ function collapseRepeats(tokens: Token[], english: boolean): Token[] {
   return out
 }
 
-/** One line read clean: fillers out (English only), stutters said once. Empty when it was all filler. */
+/** One line read clean: fillers out (English ones only in English), stutters said once. Empty when it was all filler. */
 export function cleanLine(text: string, english: boolean): string {
   const tokens = tokenize(text)
   if (!tokens.length) return text
-  const out = collapseRepeats(english ? dropFillers(tokens) : tokens, english)
+  const out = collapseRepeats(dropFillers(tokens, english), english)
   return untokenize(out)
 }
 
 /**
- * One piece of speech read clean (a dictation). English fillers only for English ("um" is German too): as the spoken
- * language says when it is English only, else where the words read as English.
+ * One piece of speech read clean (a dictation). English fillers only for English ("um" is a German word): as the spoken
+ * language says when it is English only, else where the words read as English. "äh", "hmm" and the like come out always.
  */
 export function cleanSpoken(text: string, saidEnglish = false): string {
   const english = saidEnglish || looksEnglish([text])

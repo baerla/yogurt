@@ -192,4 +192,12 @@ describe('cleanSpoken: one piece of speech (dictation)', () => {
   it('leaves another language\'s words alone: um is a word in German', () => {
     expect(cleanSpoken('Wir treffen uns um drei Uhr.')).toBe('Wir treffen uns um drei Uhr.')
   })
+  it('takes German fillers out, keeping the comma before them', () => {
+    expect(cleanSpoken('Ähm, ich denke, äh, wir sollten das machen.')).toBe('Ich denke, wir sollten das machen.')
+    expect(cleanSpoken('Hmm, ja, ähm, das passt.')).toBe('Ja, das passt.')
+    expect(cleanSpoken('Wir sind fertig, äh.')).toBe('Wir sind fertig.')
+  })
+  it('keeps German words that sound like English fillers', () => {
+    expect(cleanSpoken('Er kommt um fünf, mit 3 mm Abstand.')).toBe('Er kommt um fünf, mit 3 mm Abstand.')
+  })
 })
