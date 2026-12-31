@@ -43,21 +43,27 @@ export type HeardSegment = { start: number; end: number; text: string; words?: A
 const SPACE = '▁'
 const SENTENCE_END = /[.?!…。！？]["'”’)\]」』）】》]*$/
 
+/** the tokens of each word: up to the next one that starts with a space. Control pieces (<unk>, <|…|>) are not text */
+function wordTokens(tokens: ParakeetToken[]): ParakeetToken[][] {
+  const words: ParakeetToken[][] = []
+  for (const t of tokens) {
+    if (!t.text || /^<.*>$/.test(t.text)) continue
+    if (!words.length || t.text.startsWith(SPACE) || t.text.startsWith(' ')) words.push([t])
+    else words.at(-1)!.push(t)
+  }
+  return words
+}
+const wordEnd = (word: ParakeetToken[]) => Math.max(...word.map((t) => t.end))
+
 /**
  * Parakeet gives one run of tokens for a chunk. Words are tokens up to the next one that starts with a space, each with
  * its own times; a line ends where a sentence does. Texts start with a space, like whisper's segments and words.
  */
 export function parakeetSegments(tokens: ParakeetToken[]): HeardSegment[] {
-  const words: Array<{ word: string; start: number; end: number }> = []
-  for (const t of tokens) {
-    // control pieces (<unk>, <|…|>) are not text
-    if (!t.text || /^<.*>$/.test(t.text)) continue
-    const text = t.text.replaceAll(SPACE, ' ')
-    const last = words.at(-1)
-    if (last && !text.startsWith(' ')) { last.word += text; last.end = Math.max(last.end, t.end); continue }
-    if (!text.trim()) continue
-    words.push({ word: text.startsWith(' ') ? text : ` ${text}`, start: t.start, end: t.end })
-  }
+  const words = wordTokens(tokens).flatMap((some) => {
+    const word = some.map((t) => t.text.replaceAll(SPACE, ' ')).join('')
+    return word.trim() ? [{ word: word.startsWith(' ') ? word : ` ${word}`, start: some[0].start, end: wordEnd(some) }] : []
+  })
   const out: HeardSegment[] = []
   let open: HeardSegment | undefined
   for (const w of words) {
@@ -135,7 +141,7 @@ const SEARCH_S = 2
  * Parakeet, with nothing before it, read as nothing or as made-up words ("Yeah."): the end of the dictation was lost.
  * Even passes keep the last one about as long as the others (6.5 s at least).
  */
-export function parakeetPasses(samples: Float32Array, maxS = PARAKEET_MAX_PASS_S): Array<{ offset: number; samples: Float32Array }> {
+export function parakeetParts(samples: Float32Array, maxS = PARAKEET_MAX_PASS_S): Array<{ offset: number; samples: Float32Array }> {
   const max = maxS * RATE
   const out: Array<{ offset: number; samples: Float32Array }> = []
   let at = 0
@@ -160,7 +166,7 @@ export function parakeetPasses(samples: Float32Array, maxS = PARAKEET_MAX_PASS_S
 /** how much of its neighbours each read of a long take hears on either side */
 export const PARAKEET_CONTEXT_S = 2
 
-/** `samples` start at `offset`; the words that begin in [from, to) are this read's (all in samples of the whole take) */
+/** `samples` start at `offset`; `from` and `to` bound the part that is this read's own (all in samples of the whole take) */
 export type ParakeetRead = { offset: number; samples: Float32Array; from: number; to: number }
 
 /**
@@ -171,7 +177,7 @@ export type ParakeetRead = { offset: number; samples: Float32Array; from: number
 export function parakeetReads(samples: Float32Array): ParakeetRead[] {
   if (samples.length <= PARAKEET_MAX_PASS_S * RATE) return [{ offset: 0, samples, from: 0, to: Infinity }]
   const context = PARAKEET_CONTEXT_S * RATE
-  const parts = parakeetPasses(samples, PARAKEET_MAX_PASS_S - 2 * PARAKEET_CONTEXT_S)
+  const parts = parakeetParts(samples, PARAKEET_MAX_PASS_S - 2 * PARAKEET_CONTEXT_S)
   return parts.map((part, i) => {
     const to = part.offset + part.samples.length
     const offset = Math.max(0, part.offset - context)
@@ -181,26 +187,33 @@ export function parakeetReads(samples: Float32Array): ParakeetRead[] {
 
 const bare = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 
+/** two reads can time a word this differently at most, in seconds: how far before its part a read's own words may begin */
+const DRIFT_S = 0.5
+/** the model's time step, in seconds */
+const FRAME_S = 0.08
+
+/** Is this word of one read the audio of `last`, the word already kept from the read before? A word said twice is not. */
+function alreadyKept(word: ParakeetToken[], last: { word: string; end: number }): boolean {
+  const start = word[0].start
+  // mostly inside the kept word, however it is spelled, or the same word beginning as that one ends
+  return (start + wordEnd(word)) / 2 <= last.end || (start <= last.end + FRAME_S && bare(word.map((t) => t.text).join('')) === bare(last.word))
+}
+
 /**
- * The tokens of one read that are its own words: those beginning in [from, to), in seconds into the read. Two reads can
- * time the same word a little differently, so a first word that only says `before` (the last word kept) again goes too.
- * `skipped` and `length` are where the kept tokens sit in the read's text, counted without spaces.
+ * The tokens of one read that are its own words, in seconds into the read: those beginning before `to` that carry on
+ * from `last`, the last word kept. The two reads of a join can put a word on different sides of the cut, so this one
+ * also takes a word beginning just before `from` when the earlier read did not keep it.
+ * `skippedChars` and `keptChars` say where the kept tokens sit in the read's text, counted without spaces.
  */
-export function ownTokens(tokens: ParakeetToken[], from: number, to: number, before: string): { tokens: ParakeetToken[]; skipped: number; length: number } {
-  const words: ParakeetToken[][] = []
-  for (const t of tokens) {
-    if (!t.text || /^<.*>$/.test(t.text)) continue
-    if (!words.length || t.text.startsWith(SPACE) || t.text.startsWith(' ')) words.push([t])
-    else words.at(-1)!.push(t)
-  }
-  const spelled = (word: ParakeetToken[]) => word.map((t) => t.text.replaceAll(SPACE, '').replaceAll(' ', '')).join('')
-  let first = words.findIndex((w) => w[0].start >= from)
+export function ownTokens(tokens: ParakeetToken[], from: number, to: number, last?: { word: string; end: number }): { tokens: ParakeetToken[]; skippedChars: number; keptChars: number } {
+  const words = wordTokens(tokens)
+  let first = words.findIndex((w) => w[0].start >= from - DRIFT_S)
   if (first < 0) first = words.length
+  while (last && first < words.length && alreadyKept(words[first], last)) first++
   let end = first
   while (end < words.length && words[end][0].start < to) end++
-  if (first < end && bare(before) && bare(spelled(words[first])) === bare(before)) first++
-  const chars = (some: ParakeetToken[][]) => some.reduce((n, w) => n + spelled(w).length, 0)
-  return { tokens: words.slice(first, end).flat(), skipped: chars(words.slice(0, first)), length: chars(words.slice(first, end)) }
+  const chars = (some: ParakeetToken[][]) => some.flat().reduce((n, t) => n + t.text.replaceAll(SPACE, '').replaceAll(' ', '').length, 0)
+  return { tokens: words.slice(first, end).flat(), skippedChars: chars(words.slice(0, first)), keptChars: chars(words.slice(first, end)) }
 }
 
 /** `length` characters of `text` after the first `skipped`, spaces not counted and kept as they were */

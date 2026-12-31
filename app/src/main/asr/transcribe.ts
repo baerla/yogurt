@@ -216,8 +216,8 @@ export function createParakeetReader(t: Target, o: { signal?: AbortSignal; fetch
       const at = read.offset / 16000
       const heard = (body.tokens ?? []).map((k) => ({ text: String(k.text ?? ''), start: at + Number(k.start), end: at + Number(k.end), logprob: Number(k.logprob) }))
       if (reads.length === 1) { said.push(String(body.text ?? '')); tokens.push(...heard); continue }
-      const own = ownTokens(heard, read.from / 16000, read.to / 16000, parakeetSegments(tokens).at(-1)?.words?.at(-1)?.word ?? '')
-      said.push(textSpan(String(body.text ?? ''), own.skipped, own.length))
+      const own = ownTokens(heard, read.from / 16000, read.to / 16000, parakeetSegments(tokens).at(-1)?.words?.at(-1))
+      said.push(textSpan(String(body.text ?? ''), own.skippedChars, own.keptChars))
       tokens.push(...own.tokens)
     }
     const lines = linesOf(c, parakeetSegments(tokens), '')

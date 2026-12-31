@@ -43,7 +43,7 @@ The only timing in Yogurt is a code comment: about 0.3 s for 10 s of speech with
 - Cut the Dictation into Sections at pauses while it is being recorded. Transcribe each one when it closes. After the person stops, only the last one is left.
 - A Section is at most 15 s for Parakeet (`PARAKEET_MAX_PASS_S`), which drops sentences on longer audio.
 - **Sections must cover every sample.** `chunker` in `app/src/main/asr/chunker.ts` trims quiet and drops faint chunks, which suits meetings but could lose soft words here. Reuse its loudness measure and cut points, not the chunks it emits.
-- **No tiny Sections.** Parakeet reads a short fragment as nothing or as made-up words (see `parakeetPasses`). Close a Section only once it has about 6 s of audio, and if the last one is shorter, read it again together with the one before.
+- **No tiny Sections.** Parakeet reads a short fragment as nothing or as made-up words (see `parakeetParts`). Close a Section only once it has about 6 s of audio, and if the last one is shorter, read it again together with the one before.
 - Keep the speech check (`hasSpeech`) per Section, so noise is not transcribed.
 - The start sound has to be removed from the first Section before that Section is read.
 - Section reads go ahead of the live-words quick readings, since the speech server reads one thing at a time.

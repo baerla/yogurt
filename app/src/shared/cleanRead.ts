@@ -7,13 +7,14 @@
  * names, negations and quoted text are never touched, and anything that could be grammar ("that that", "had had") stays.
  */
 
-/** sounds that are only thinking aloud */
-const FILLERS = new Set(['um', 'umm', 'uhm', 'uh', 'uhh', 'uhhh', 'erm', 'er', 'ehh', 'hmm', 'hm', 'hmmm', 'mm', 'mmm', 'mh'])
 /**
- * The ones that are no word in any language Yogurt reads, so they come out of speech that isn't English too.
- * German "um" (at), "er" (he) and "mm" (millimetres) are left out.
+ * Sounds that are only thinking aloud, and are no word in any language Yogurt reads, so they come out of speech that
+ * isn't English too (abbreviations and units spelled like them stay: isTerm)
  */
 const ANY_LANGUAGE_FILLERS = new Set(['äh', 'ähh', 'ähm', 'öh', 'öhm', 'ehm', 'ehh', 'uh', 'uhh', 'uhhh', 'uhm', 'hm', 'hmm', 'hmmm', 'mmm'])
+/** fillers in English only: German "um" (at), "er" (he) and "mm" (millimetres) are words */
+const ENGLISH_FILLERS = new Set(['um', 'umm', 'erm', 'er', 'mm', 'mh'])
+const isFiller = (w: string, english: boolean) => ANY_LANGUAGE_FILLERS.has(w) || (english && ENGLISH_FILLERS.has(w))
 /** a listener's yes: clutter inside a sentence, but the whole line can be an answer (cleanLines decides) */
 const SOFT = new Set(['mm-hmm', 'mhm', 'uh-huh'])
 /** words people stutter on: small words that carry no weight said twice. "that", "had", "is", "do" and "to" are left out, since doubling them can be grammar */
@@ -64,15 +65,26 @@ function tokenize(text: string): Token[] {
 }
 const untokenize = (tokens: Token[]) => tokens.map((t) => t.lead + t.core + t.trail).join(' ')
 
+/**
+ * Outside English a filler's letters can be a term: all capitals is an abbreviation ("HM"), and "hm" is the hectometre
+ * unless a pause sets it off ("ist, hm, schwer", not "3 hm breit")
+ */
+function isTerm(t: Token, prev: Token | undefined): boolean {
+  if (t.core.length > 1 && t.core === t.core.toUpperCase()) return true
+  return wordOf(t.core) === 'hm' && !!prev && !/[,.?!…]$/.test(prev.trail) && !t.trail.startsWith(',')
+}
+
 /** How long a filler is at `i` (0: not one). "you know" and "like" count only where they are set off as an aside. */
 function fillerAt(tokens: Token[], i: number, keepSoft: boolean, english: boolean): number {
   const t = tokens[i], w = wordOf(t.core), prev = tokens[i - 1]
   if (t.quoted || t.lead) return 0
-  if (ANY_LANGUAGE_FILLERS.has(w) && !(w === 'uh' && wordOf(tokens[i + 1]?.core ?? '') === 'oh')) return 1
+  if (isFiller(w, english)) {
+    // "uh oh" is alarm, not a filler
+    if (w === 'uh' && wordOf(tokens[i + 1]?.core ?? '') === 'oh') return 0
+    return !english && isTerm(t, prev) ? 0 : 1
+  }
   // the rest are English words and habits
   if (!english) return 0
-  // "uh oh" is alarm, not a filler
-  if (FILLERS.has(w)) return w === 'uh' && wordOf(tokens[i + 1]?.core ?? '') === 'oh' ? 0 : 1
   // after a question, or a dash that hands over to another voice ("right? - Mm-hmm."), it is an answer
   const answers = !!prev && (/\?$/.test(prev.trail) || /^[-–—]$/.test(prev.lead + prev.trail))
   if (SOFT.has(w)) return keepSoft || answers ? 0 : 1
@@ -85,7 +97,7 @@ function fillerAt(tokens: Token[], i: number, keepSoft: boolean, english: boolea
 
 function dropFillers(tokens: Token[], english: boolean): Token[] {
   // a line of only mm-hmm (and fillers) is someone saying yes: it stays for the turn merge to decide
-  const keepSoft = tokens.every((t) => FILLERS.has(wordOf(t.core)) || ANY_LANGUAGE_FILLERS.has(wordOf(t.core)) || SOFT.has(wordOf(t.core)))
+  const keepSoft = tokens.every((t) => isFiller(wordOf(t.core), true) || SOFT.has(wordOf(t.core)))
   const out: Token[] = []
   let capNext = false
   for (let i = 0; i < tokens.length;) {

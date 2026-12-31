@@ -113,7 +113,9 @@ fn main() {
                 Some(mode @ ("paste" | "copy" | "copy-only")) if args.len() == 2 ||
                     (mode == "paste" && args[2..].iter().all(|a| a == "restore" || a == "enter")) => {
                     let has = |flag: &str| args[2..].iter().any(|a| a == flag);
-                    let result = clipboard::transfer(mode != "copy", mode == "paste", has("restore"), has("enter")).unwrap_or(clipboard::Transfer::Failed);
+                    let result = clipboard::transfer(clipboard::Options {
+                        automatic: mode != "copy", paste_automatically: mode == "paste", restore: has("restore"), press_enter: has("enter"),
+                    }).unwrap_or(clipboard::Transfer::Failed);
                     std::process::exit(result as i32);
                 }
                 _ => std::process::exit(1),

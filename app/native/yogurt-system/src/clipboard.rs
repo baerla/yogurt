@@ -114,7 +114,9 @@ unsafe fn roll_back(window: HWND, sequence: u32, saved: Option<Vec<Item>>, keep_
     }
 }
 
-pub fn transfer(automatic: bool, paste_automatically: bool, restore: bool, press_enter: bool) -> Option<Transfer> {
+pub struct Options { pub automatic: bool, pub paste_automatically: bool, pub restore: bool, pub press_enter: bool }
+
+pub fn transfer(Options { automatic, paste_automatically, restore, press_enter }: Options) -> Option<Transfer> {
     let mut input = io::stdin().lock();
     let mut line = String::new();
     input.read_line(&mut line).ok()?;
@@ -155,16 +157,18 @@ pub fn transfer(automatic: bool, paste_automatically: bool, restore: bool, press
         if !written { roll_back(owner.0, sequence, saved, None); return None; }
 
         if will_paste && destination == DictationTarget::Editable {
+            // where the paste goes, so that Enter cannot go anywhere else
+            let pasted_into = press_enter.then(crate::win::Focus::current);
             match dictation_target() {
                 DictationTarget::Protected => { roll_back(owner.0, sequence, saved, None); return Some(Transfer::Protected); }
                 DictationTarget::Editable if owns(sequence) && crate::win::paste() => {
                     // the words are in: the app hides the pill now, not after the clipboard is put back
                     let mut out = io::stdout();
                     let _ = writeln!(out, "pasted").and_then(|_| out.flush());
-                    if press_enter {
+                    if let Some(pasted_into) = pasted_into {
                         // the app takes the text in first; focus that has moved since gets no Enter
                         sleep(Duration::from_millis(100));
-                        if dictation_target() == DictationTarget::Editable { crate::win::enter(); }
+                        if dictation_target() == DictationTarget::Editable && pasted_into.is_current() { crate::win::enter(); }
                     }
                     if restore && saved.is_some() {
                         // shortcut: shortcut paste has no read receipt; allow 500 ms, revisit if a target reads later.

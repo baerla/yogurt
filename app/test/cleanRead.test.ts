@@ -197,6 +197,10 @@ describe('cleanSpoken: one piece of speech (dictation)', () => {
     expect(cleanSpoken('Hmm, ja, ähm, das passt.')).toBe('Ja, das passt.')
     expect(cleanSpoken('Wir sind fertig, äh.')).toBe('Wir sind fertig.')
   })
+  it('keeps abbreviations and units spelled like fillers', () => {
+    for (const s of ['Das Feld ist 3 hm breit.', 'Es sind drei hm.', 'Die HM Regierung.', 'Die UH ist groß.']) expect(cleanSpoken(s), s).toBe(s)
+    expect(cleanSpoken('Das ist, hm, schwierig.')).toBe('Das ist, schwierig.')
+  })
   it('keeps German words that sound like English fillers', () => {
     expect(cleanSpoken('Er kommt um fünf, mit 3 mm Abstand.')).toBe('Er kommt um fünf, mit 3 mm Abstand.')
   })

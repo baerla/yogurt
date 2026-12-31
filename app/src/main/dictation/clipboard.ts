@@ -4,8 +4,10 @@ import { helperPath } from '../calendar'
 
 export type DictationDelivery = 'pasted' | 'copied' | 'secure' | 'failed'
 
+type PasteOptions = { signal?: AbortSignal; beforePaste?: () => void; restoreClipboard?: boolean; pressEnter?: boolean }
+
 /** delivered: the words are in (a paste resolves as soon as it is sent). exited: the helper is done, old clipboard put back. */
-function transfer(text: string, mode: 'paste' | 'copy' | 'copy-only', signal?: AbortSignal, beforePaste?: () => void, restoreClipboard = false, pressEnter = false) {
+function transfer(text: string, mode: 'paste' | 'copy' | 'copy-only', { signal, beforePaste, restoreClipboard, pressEnter }: PasteOptions = {}) {
   if (signal?.aborted) return { delivered: Promise.resolve<DictationDelivery>('failed'), exited: Promise.resolve() }
   let resolve!: (result: DictationDelivery) => void
   const delivered = new Promise<DictationDelivery>(r => { resolve = r })
@@ -62,7 +64,7 @@ export function createDictationClipboard() {
   return {
     paste: (text: string, signal: AbortSignal, beforePaste: () => void, options: { pasteAutomatically?: boolean; restoreClipboard?: boolean; pressEnter?: boolean } = {}) =>
       // no spaces or line breaks around what lands in the field
-      queue(text.trim(), options.pasteAutomatically === false ? 'copy-only' : 'paste', signal, beforePaste, options.restoreClipboard, options.pressEnter),
+      queue(text.trim(), options.pasteAutomatically === false ? 'copy-only' : 'paste', { ...options, signal, beforePaste }),
     copy: async (text: string) => await queue(text, 'copy') === 'copied',
   }
 }

@@ -229,6 +229,25 @@ pub fn dictation_target() -> DictationTarget {
     }
 }
 
+/// The window in front and the control with the keyboard in it, to tell whether either has changed.
+pub struct Focus(windows::Win32::Foundation::HWND, Option<windows::Win32::UI::Accessibility::IUIAutomationElement>);
+
+impl Focus {
+    pub fn current() -> Self {
+        let window = unsafe { windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow() };
+        Focus(window, crate::wincalls::automation(250).and_then(|uia| unsafe { uia.GetFocusedElement() }).ok())
+    }
+
+    pub fn is_current(&self) -> bool {
+        let now = Self::current();
+        self.0 == now.0 && match (&self.1, &now.1) {
+            (Some(then), Some(now)) => crate::wincalls::automation(250)
+                .and_then(|uia| unsafe { uia.CompareElements(then, now) }).is_ok_and(|same| same.as_bool()),
+            (then, now) => then.is_none() && now.is_none(),
+        }
+    }
+}
+
 #[cfg(test)]
 #[test]
 fn password_and_unreadable_controls_suppress_delivery() {
