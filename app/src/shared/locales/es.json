@@ -1049,6 +1049,8 @@
   "Allow Accessibility to paste into other apps.": "Permite Accesibilidad para pegar en otras apps.",
   "Restore clipboard": "Restaurar portapapeles",
   "After pasting, put back what was on the clipboard.": "Después de pegar, restaura el contenido anterior del portapapeles.",
+  "Press Enter after pasting": "Pulsar Intro después de pegar",
+  "Sends your words right away in messengers and search fields.": "Envía tus palabras al momento en chats y campos de búsqueda.",
   "Starts in {time}": "Empieza en {time}",
   "Starts with call": "Empieza con la llamada",
   "Don't start automatically": "No empezar automáticamente",

@@ -268,6 +268,17 @@ pub fn paste() -> bool {
     unsafe { SendInput(&inputs, std::mem::size_of::<INPUT>() as i32) as usize == inputs.len() }
 }
 
+/// Enter in the app in front, after a dictation's paste, when the person asked for it.
+pub fn enter() -> bool {
+    use windows::Win32::UI::Input::KeyboardAndMouse::{SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYBD_EVENT_FLAGS, KEYEVENTF_KEYUP, VK_RETURN};
+    let key = |flags: KEYBD_EVENT_FLAGS| INPUT {
+        r#type: INPUT_KEYBOARD,
+        Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VK_RETURN, dwFlags: flags, ..Default::default() } },
+    };
+    let inputs = [key(KEYBD_EVENT_FLAGS(0)), key(KEYEVENTF_KEYUP)];
+    unsafe { SendInput(&inputs, std::mem::size_of::<INPUT>() as i32) as usize == inputs.len() }
+}
+
 /// Dictation's Escape, only while it listens: "escape" each time the key goes down, until stdin closes. The key is read, not
 /// taken (a hotkey would keep it from the app in front), and two quickly throw the dictation away. Read as `held` reads keys.
 pub fn escape_watch() {

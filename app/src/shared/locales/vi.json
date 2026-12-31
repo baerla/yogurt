@@ -978,6 +978,8 @@
   "Allow Accessibility to paste into other apps.": "Cho phép Trợ năng để dán vào ứng dụng khác.",
   "Restore clipboard": "Khôi phục bảng nhớ tạm",
   "After pasting, put back what was on the clipboard.": "Sau khi dán, khôi phục nội dung trước đó của bảng nhớ tạm.",
+  "Press Enter after pasting": "Nhấn Enter sau khi dán",
+  "Sends your words right away in messengers and search fields.": "Gửi ngay lời bạn nói trong khung chat và ô tìm kiếm.",
   "Starts in {time}": "Bắt đầu sau {time}",
   "Starts with call": "Bắt đầu cùng cuộc gọi",
   "Don't start automatically": "Không tự động bắt đầu",

@@ -107,7 +107,7 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   /** Settings → Summary options: the built-in ones that were changed or deleted, and the person's own (shared/summaryTemplates.ts) */
   summaryTemplates?: import('../shared/summaryTemplates').SavedTemplate[]
   /** Settings → Dictation: off until turned on; the shortcut as an Electron accelerator (shared/dictation.ts) */
-  dictation?: { on?: boolean; shortcut?: string; pasteDeferred?: boolean; playSounds?: boolean; pasteAutomatically?: boolean; restoreClipboard?: boolean; muteOthers?: boolean; showWords?: boolean }
+  dictation?: { on?: boolean; shortcut?: string; pasteDeferred?: boolean; playSounds?: boolean; pasteAutomatically?: boolean; restoreClipboard?: boolean; pressEnter?: boolean; muteOthers?: boolean; showWords?: boolean }
   /** the language people speak in meetings: English only unless 'multi' or another language's code (shared/spoken.ts) */
   spoken?: Spoken
   /** the default for newly written summaries; the meeting's language when left out */

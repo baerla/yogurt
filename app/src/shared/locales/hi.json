@@ -1020,6 +1020,8 @@
   "Allow Accessibility to paste into other apps.": "दूसरे ऐप्स में पेस्ट करने के लिए ऐक्सेसिबिलिटी की अनुमति दें।",
   "Restore clipboard": "क्लिपबोर्ड बहाल करें",
   "After pasting, put back what was on the clipboard.": "पेस्ट करने के बाद क्लिपबोर्ड पर पहले जो था, उसे वापस रखें।",
+  "Press Enter after pasting": "पेस्ट करने के बाद Enter दबाएँ",
+  "Sends your words right away in messengers and search fields.": "चैट और खोज फ़ील्ड में आपके शब्द तुरंत भेज देता है।",
   "Starts in {time}": "{time} में शुरू होगा",
   "Starts with call": "कॉल के साथ शुरू होगा",
   "Don't start automatically": "अपने आप शुरू न करें",

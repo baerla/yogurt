@@ -220,7 +220,7 @@ it('explains on enable, defers once, and requests Accessibility only on an expli
   expect(ipc.send).toHaveBeenCalledWith('dictation:view', { state: 'hidden' })
   expect(ipc.sound.mock.calls.map(([cue]) => cue)).toEqual(['start', 'done'])
   expect(ipc.send).not.toHaveBeenCalledWith('dictation:view', expect.objectContaining({ state: 'copied' }))
-  expect(ipc.paste).toHaveBeenCalledExactlyOnceWith(phrase, expect.any(AbortSignal), expect.any(Function), { pasteAutomatically: true, restoreClipboard: false })
+  expect(ipc.paste).toHaveBeenCalledExactlyOnceWith(phrase, expect.any(AbortSignal), expect.any(Function), { pasteAutomatically: true, restoreClipboard: false, pressEnter: false })
   expect(ipc.copy).not.toHaveBeenCalled()
   const [item] = await call('history', main)
   expect(item.text).toBe(phrase)
@@ -592,7 +592,7 @@ it('the shortcut opens the next dictation at once while the last one is still be
   expect(ipc.send).toHaveBeenCalledWith('dictation:view', { state: 'listening' })
   // the old words come quickly: typed, ahead of the new take's
   late('old words'); await vi.advanceTimersByTimeAsync(0)
-  expect(ipc.paste).toHaveBeenCalledExactlyOnceWith('old words', expect.any(AbortSignal), expect.any(Function), { pasteAutomatically: true, restoreClipboard: false })
+  expect(ipc.paste).toHaveBeenCalledExactlyOnceWith('old words', expect.any(AbortSignal), expect.any(Function), { pasteAutomatically: true, restoreClipboard: false, pressEnter: false })
   audio(0.125); press(); await vi.advanceTimersByTimeAsync(0)
   expect(ipc.paste.mock.calls.map(([text]) => text)).toEqual(['old words', 'fixture'])
   service.stop()
@@ -666,7 +666,7 @@ it.each(['darwin', 'win32'])('defaults and persists both paste preferences, and 
     await call('set', {}, options)
     ipc.paste.mockResolvedValue(pasteAutomatically ? 'pasted' : 'copied')
     press(); await vi.advanceTimersByTimeAsync(0); audio(0.125); press(); await vi.advanceTimersByTimeAsync(0)
-    expect(ipc.paste).toHaveBeenLastCalledWith('fixture', expect.any(AbortSignal), expect.any(Function), options)
+    expect(ipc.paste).toHaveBeenLastCalledWith('fixture', expect.any(AbortSignal), expect.any(Function), { ...options, pressEnter: false })
     expect(JSON.parse(readFileSync(deps.settingsFile, 'utf8')).dictation).toMatchObject(options)
   }
   expect((await call('history', {})).map((item: { text: string }) => item.text)).toEqual(['fixture', 'fixture', 'fixture', 'fixture'])

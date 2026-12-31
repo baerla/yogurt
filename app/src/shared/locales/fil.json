@@ -1026,6 +1026,8 @@
   "Allow Accessibility to paste into other apps.": "Payagan ang Accessibility para makapag-paste sa ibang app.",
   "Restore clipboard": "Ibalik ang clipboard",
   "After pasting, put back what was on the clipboard.": "Pagkatapos mag-paste, ibalik ang dating laman ng clipboard.",
+  "Press Enter after pasting": "Pindutin ang Enter pagkatapos mag-paste",
+  "Sends your words right away in messengers and search fields.": "Agad na ipinapadala ang sinabi mo sa mga chat at search field.",
   "Starts in {time}": "Magsisimula sa {time}",
   "Starts with call": "Magsisimula kasabay ng tawag",
   "Don't start automatically": "Huwag awtomatikong simulan",

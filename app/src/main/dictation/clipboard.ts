@@ -5,12 +5,12 @@ import { helperPath } from '../calendar'
 export type DictationDelivery = 'pasted' | 'copied' | 'secure' | 'failed'
 
 /** delivered: the words are in (a paste resolves as soon as it is sent). exited: the helper is done, old clipboard put back. */
-function transfer(text: string, mode: 'paste' | 'copy' | 'copy-only', signal?: AbortSignal, beforePaste?: () => void, restoreClipboard = false) {
+function transfer(text: string, mode: 'paste' | 'copy' | 'copy-only', signal?: AbortSignal, beforePaste?: () => void, restoreClipboard = false, pressEnter = false) {
   if (signal?.aborted) return { delivered: Promise.resolve<DictationDelivery>('failed'), exited: Promise.resolve() }
   let resolve!: (result: DictationDelivery) => void
   const delivered = new Promise<DictationDelivery>(r => { resolve = r })
   const exited = new Promise<void>(exit => {
-    const child = spawn(helperPath(), ['dictation-deliver', mode, ...(mode === 'paste' && restoreClipboard ? ['restore'] : [])],
+    const child = spawn(helperPath(), ['dictation-deliver', mode, ...(mode === 'paste' && restoreClipboard ? ['restore'] : []), ...(mode === 'paste' && pressEnter ? ['enter'] : [])],
       { stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true })
     const lines = createInterface({ input: child.stdout })
     let approved: 'copy' | 'paste' | undefined
@@ -60,8 +60,9 @@ export function createDictationClipboard() {
     return started.then(t => t.delivered)
   }
   return {
-    paste: (text: string, signal: AbortSignal, beforePaste: () => void, options: { pasteAutomatically?: boolean; restoreClipboard?: boolean } = {}) =>
-      queue(text, options.pasteAutomatically === false ? 'copy-only' : 'paste', signal, beforePaste, options.restoreClipboard),
+    paste: (text: string, signal: AbortSignal, beforePaste: () => void, options: { pasteAutomatically?: boolean; restoreClipboard?: boolean; pressEnter?: boolean } = {}) =>
+      // no spaces or line breaks around what lands in the field
+      queue(text.trim(), options.pasteAutomatically === false ? 'copy-only' : 'paste', signal, beforePaste, options.restoreClipboard, options.pressEnter),
     copy: async (text: string) => await queue(text, 'copy') === 'copied',
   }
 }

@@ -1035,6 +1035,8 @@
   "Allow Accessibility to paste into other apps.": "Sta Toegankelijkheid toe om in andere apps te plakken.",
   "Restore clipboard": "Klembord herstellen",
   "After pasting, put back what was on the clipboard.": "Zet na het plakken de vorige inhoud terug op het klembord.",
+  "Press Enter after pasting": "Na het plakken op Enter drukken",
+  "Sends your words right away in messengers and search fields.": "Verstuurt je woorden meteen in chats en zoekvelden.",
   "Starts in {time}": "Begint over {time}",
   "Starts with call": "Begint met het gesprek",
   "Don't start automatically": "Niet automatisch starten",

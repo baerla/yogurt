@@ -1035,6 +1035,8 @@
   "Allow Accessibility to paste into other apps.": "Tillad Tilgængelighed for at indsætte i andre apps.",
   "Restore clipboard": "Gendan udklipsholder",
   "After pasting, put back what was on the clipboard.": "Gendan udklipsholderens tidligere indhold efter indsættelse.",
+  "Press Enter after pasting": "Tryk på Enter efter indsættelse",
+  "Sends your words right away in messengers and search fields.": "Sender dine ord med det samme i chats og søgefelter.",
   "Starts in {time}": "Starter om {time}",
   "Starts with call": "Starter med opkaldet",
   "Don't start automatically": "Start ikke automatisk",

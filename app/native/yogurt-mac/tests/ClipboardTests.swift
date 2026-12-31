@@ -64,7 +64,19 @@ private final class FixtureBoard: DictationPasteboard {
         }
     }
 
+    static func enterAfterPaste() {
+        for (wanted, after, presses) in [(true, DictationTarget.editable, 1), (false, .editable, 0), (true, .copyOnly, 0), (true, .protected, 0)] {
+            let board = FixtureBoard()
+            _ = board.writeObjects([item("old")])
+            var focus = DictationTarget.editable, enters = 0
+            let result = withDictationClipboard(board, text: "new", automatic: true, pressEnter: wanted, target: { focus },
+                approve: { _ in true }, paste: { true }, enter: { enters += 1 }, beforeEnter: { focus = after })
+            precondition(result == .pasted && enters == presses)
+        }
+    }
+
     static func main() {
+        enterAfterPaste()
         for trusted in [false, true] {
             let secure = DictationTarget.classify(secureInput: true, trusted: trusted) { preconditionFailure() }
             precondition(secure == .protected && !secure.allowsSound)

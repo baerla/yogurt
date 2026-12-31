@@ -502,6 +502,8 @@
   "Allow Accessibility to paste into other apps.": "Allow Accessibility to paste into other apps.",
   "Restore clipboard": "Restore clipboard",
   "After pasting, put back what was on the clipboard.": "After pasting, put back what was on the clipboard.",
+  "Press Enter after pasting": "Press Enter after pasting",
+  "Sends your words right away in messengers and search fields.": "Sends your words right away in messengers and search fields.",
   "Starts in {time}": "Starts in {time}",
   "Starts with call": "Starts with call",
   "Don't start automatically": "Don't start automatically",

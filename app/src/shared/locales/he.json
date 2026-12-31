@@ -1046,6 +1046,8 @@
   "Allow Accessibility to paste into other apps.": "יש לאפשר נגישות כדי להדביק באפליקציות אחרות.",
   "Restore clipboard": "שחזור לוח ההעתקה",
   "After pasting, put back what was on the clipboard.": "לאחר ההדבקה, החזרת התוכן הקודם של לוח ההעתקה.",
+  "Press Enter after pasting": "ללחוץ Enter אחרי ההדבקה",
+  "Sends your words right away in messengers and search fields.": "שולח את המילים מיד בצ'אטים ובשדות חיפוש.",
   "Starts in {time}": "מתחיל בעוד {time}",
   "Starts with call": "מתחיל עם השיחה",
   "Don't start automatically": "לא להתחיל אוטומטית",

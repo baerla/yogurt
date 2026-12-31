@@ -1038,6 +1038,8 @@
   "Allow Accessibility to paste into other apps.": "Επιτρέψτε την Προσβασιμότητα για επικόλληση σε άλλες εφαρμογές.",
   "Restore clipboard": "Επαναφορά προχείρου",
   "After pasting, put back what was on the clipboard.": "Μετά την επικόλληση, επαναφέρει το προηγούμενο περιεχόμενο του προχείρου.",
+  "Press Enter after pasting": "Πάτημα Enter μετά την επικόλληση",
+  "Sends your words right away in messengers and search fields.": "Στέλνει αμέσως τα λόγια σας σε συνομιλίες και πεδία αναζήτησης.",
   "Starts in {time}": "Ξεκινά σε {time}",
   "Starts with call": "Ξεκινά με την κλήση",
   "Don't start automatically": "Να μην ξεκινήσει αυτόματα",

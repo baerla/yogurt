@@ -536,7 +536,7 @@ it('the Recent Copy button requests the complete saved dictation by ID even with
 })
 
 it.each(['darwin', 'win32'])('saves the two paste toggles independently on %s', async platform => {
-  let saved = { on: true, shortcut: DEFAULT_SHORTCUT, pasteAutomatically: true, restoreClipboard: false, available: true, canPaste: true }
+  let saved = { on: true, shortcut: DEFAULT_SHORTCUT, pasteAutomatically: true, restoreClipboard: false, pressEnter: false, available: true, canPaste: true }
   const set = vi.fn(async patch => (saved = { ...saved, ...patch }))
   vi.stubGlobal('window', { yogurt: { platform, dictation: { set } } })
   const render = dictationSettingsHost([saved, []], 'options')
@@ -544,6 +544,7 @@ it.each(['darwin', 'win32'])('saves the two paste toggles independently on %s', 
   const ui = { nodes, set, find: (id: string) => nodes().find(e => e.props['data-testid'] === id)! }
   for (const [id, label, patch, checked] of [
     ['dictation-restore-clipboard', 'Restore clipboard', { restoreClipboard: true }, false],
+    ['dictation-press-enter', 'Press Enter after pasting', { pressEnter: true }, false],
     ['dictation-auto-paste', 'Paste automatically', { pasteAutomatically: false }, true],
   ] as const) {
     const toggle = host(() => SettingsToggle(ui.find(id).props as any))

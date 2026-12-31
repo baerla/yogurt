@@ -1008,6 +1008,8 @@
   "Allow Accessibility to paste into other apps.": "Diğer uygulamalara yapıştırmak için Erişilebilirlik izni verin.",
   "Restore clipboard": "Panoyu geri yükle",
   "After pasting, put back what was on the clipboard.": "Yapıştırdıktan sonra panonun önceki içeriğini geri yükler.",
+  "Press Enter after pasting": "Yapıştırdıktan sonra Enter'a bas",
+  "Sends your words right away in messengers and search fields.": "Sohbetlerde ve arama alanlarında sözlerinizi hemen gönderir.",
   "Starts in {time}": "{time} sonra başlar",
   "Starts with call": "Aramayla başlar",
   "Don't start automatically": "Otomatik başlatma",

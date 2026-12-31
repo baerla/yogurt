@@ -114,7 +114,7 @@ unsafe fn roll_back(window: HWND, sequence: u32, saved: Option<Vec<Item>>, keep_
     }
 }
 
-pub fn transfer(automatic: bool, paste_automatically: bool, restore: bool) -> Option<Transfer> {
+pub fn transfer(automatic: bool, paste_automatically: bool, restore: bool, press_enter: bool) -> Option<Transfer> {
     let mut input = io::stdin().lock();
     let mut line = String::new();
     input.read_line(&mut line).ok()?;
@@ -161,6 +161,11 @@ pub fn transfer(automatic: bool, paste_automatically: bool, restore: bool) -> Op
                     // the words are in: the app hides the pill now, not after the clipboard is put back
                     let mut out = io::stdout();
                     let _ = writeln!(out, "pasted").and_then(|_| out.flush());
+                    if press_enter {
+                        // the app takes the text in first; focus that has moved since gets no Enter
+                        sleep(Duration::from_millis(100));
+                        if dictation_target() == DictationTarget::Editable { crate::win::enter(); }
+                    }
                     if restore && saved.is_some() {
                         // shortcut: shortcut paste has no read receipt; allow 500 ms, revisit if a target reads later.
                         sleep(Duration::from_millis(500));

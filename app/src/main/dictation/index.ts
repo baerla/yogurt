@@ -82,7 +82,7 @@ export function hookDictation(d: { settingsFile: string; profile: string; englis
     const s = loadSettings(d.settingsFile)
     return { on: available && s.dictation?.on === true, shortcut: s.dictation?.shortcut ?? DEFAULT_SHORTCUT,
       playSounds: s.dictation?.playSounds !== false, pasteAutomatically: s.dictation?.pasteAutomatically !== false,
-      restoreClipboard: s.dictation?.restoreClipboard === true, muteOthers: process.platform === 'darwin' && s.dictation?.muteOthers === true,
+      restoreClipboard: s.dictation?.restoreClipboard === true, pressEnter: s.dictation?.pressEnter === true, muteOthers: process.platform === 'darwin' && s.dictation?.muteOthers === true,
       showWords: s.dictation?.showWords === true }
   }
   const settings = async (): Promise<DictationSettings> => ({ ...conf(), taken, available, fnStatus,
@@ -179,8 +179,8 @@ export function hookDictation(d: { settingsFile: string; profile: string; englis
     live: () => conf().showWords, quick: d.quick,
     level: packet => send('dictation:level', packet),
     type: (text, signal, beforePaste) => {
-      const { pasteAutomatically, restoreClipboard } = conf()
-      return isFake() ? Promise.resolve('pasted') : transfer.paste(text, signal, beforePaste, { pasteAutomatically, restoreClipboard })
+      const { pasteAutomatically, restoreClipboard, pressEnter } = conf()
+      return isFake() ? Promise.resolve('pasted') : transfer.paste(text, signal, beforePaste, { pasteAutomatically, restoreClipboard, pressEnter })
     },
     show() {
       pressedAt = Date.now()
@@ -361,7 +361,7 @@ export function hookDictation(d: { settingsFile: string; profile: string; englis
     toSettingsWindows('dictation:settings-changed')
   })
   ipcMain.handle('dictation:set', (_e, patch: unknown) => {
-    const p = (patch ?? {}) as { on?: unknown; shortcut?: unknown; playSounds?: unknown; pasteAutomatically?: unknown; restoreClipboard?: unknown; muteOthers?: unknown; showWords?: unknown }
+    const p = (patch ?? {}) as { on?: unknown; shortcut?: unknown; playSounds?: unknown; pasteAutomatically?: unknown; restoreClipboard?: unknown; pressEnter?: unknown; muteOthers?: unknown; showWords?: unknown }
     if (typeof p.shortcut === 'string' && shortcutConflict(p.shortcut)) {
       taken = true
       return settings()
@@ -375,6 +375,7 @@ export function hookDictation(d: { settingsFile: string; profile: string; englis
       ...(typeof p.playSounds === 'boolean' ? { playSounds: p.playSounds } : {}),
       ...(typeof p.pasteAutomatically === 'boolean' ? { pasteAutomatically: p.pasteAutomatically } : {}),
       ...(typeof p.restoreClipboard === 'boolean' ? { restoreClipboard: p.restoreClipboard } : {}),
+      ...(typeof p.pressEnter === 'boolean' ? { pressEnter: p.pressEnter } : {}),
       ...(typeof p.muteOthers === 'boolean' ? { muteOthers: p.muteOthers } : {}),
       ...(typeof p.showWords === 'boolean' ? { showWords: p.showWords } : {}),
       ...(typeof p.shortcut === 'string' && p.shortcut.length < 60 ? { shortcut: p.shortcut } : {}),

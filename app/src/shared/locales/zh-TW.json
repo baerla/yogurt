@@ -978,6 +978,8 @@
   "Allow Accessibility to paste into other apps.": "允許輔助使用權限，以便貼上到其他 App。",
   "Restore clipboard": "還原剪貼簿",
   "After pasting, put back what was on the clipboard.": "貼上後，還原剪貼簿原本的內容。",
+  "Press Enter after pasting": "貼上後按 Enter 鍵",
+  "Sends your words right away in messengers and search fields.": "在聊天和搜尋欄位中立即送出你說的話。",
   "Starts in {time}": "{time}後開始",
   "Starts with call": "隨通話開始",
   "Don't start automatically": "不要自動開始",
