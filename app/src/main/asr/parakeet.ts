@@ -135,8 +135,8 @@ const SEARCH_S = 2
  * Parakeet, with nothing before it, read as nothing or as made-up words ("Yeah."): the end of the dictation was lost.
  * Even passes keep the last one about as long as the others (6.5 s at least).
  */
-export function parakeetPasses(samples: Float32Array): Array<{ offset: number; samples: Float32Array }> {
-  const max = PARAKEET_MAX_PASS_S * RATE
+export function parakeetPasses(samples: Float32Array, maxS = PARAKEET_MAX_PASS_S): Array<{ offset: number; samples: Float32Array }> {
+  const max = maxS * RATE
   const out: Array<{ offset: number; samples: Float32Array }> = []
   let at = 0
   while (samples.length - at > max) {
@@ -155,4 +155,56 @@ export function parakeetPasses(samples: Float32Array): Array<{ offset: number; s
   }
   if (samples.length > at || !out.length) out.push({ offset: at, samples: samples.subarray(at) })
   return out
+}
+
+/** how much of its neighbours each read of a long take hears on either side */
+export const PARAKEET_CONTEXT_S = 2
+
+/** `samples` start at `offset`; the words that begin in [from, to) are this read's (all in samples of the whole take) */
+export type ParakeetRead = { offset: number; samples: Float32Array; from: number; to: number }
+
+/**
+ * What to send for one take. Up to 15 s is one read. A longer one is cut into parts, and each is read with a little of
+ * the audio around it: read on its own, a part cut mid-sentence got a full stop at its end, a capital at its start,
+ * and could lose the ending of its last word.
+ */
+export function parakeetReads(samples: Float32Array): ParakeetRead[] {
+  if (samples.length <= PARAKEET_MAX_PASS_S * RATE) return [{ offset: 0, samples, from: 0, to: Infinity }]
+  const context = PARAKEET_CONTEXT_S * RATE
+  const parts = parakeetPasses(samples, PARAKEET_MAX_PASS_S - 2 * PARAKEET_CONTEXT_S)
+  return parts.map((part, i) => {
+    const to = part.offset + part.samples.length
+    const offset = Math.max(0, part.offset - context)
+    return { offset, samples: samples.subarray(offset, Math.min(samples.length, to + context)), from: part.offset, to: i === parts.length - 1 ? Infinity : to }
+  })
+}
+
+const bare = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+
+/**
+ * The tokens of one read that are its own words: those beginning in [from, to), in seconds into the read. Two reads can
+ * time the same word a little differently, so a first word that only says `before` (the last word kept) again goes too.
+ * `skipped` and `length` are where the kept tokens sit in the read's text, counted without spaces.
+ */
+export function ownTokens(tokens: ParakeetToken[], from: number, to: number, before: string): { tokens: ParakeetToken[]; skipped: number; length: number } {
+  const words: ParakeetToken[][] = []
+  for (const t of tokens) {
+    if (!t.text || /^<.*>$/.test(t.text)) continue
+    if (!words.length || t.text.startsWith(SPACE) || t.text.startsWith(' ')) words.push([t])
+    else words.at(-1)!.push(t)
+  }
+  const spelled = (word: ParakeetToken[]) => word.map((t) => t.text.replaceAll(SPACE, '').replaceAll(' ', '')).join('')
+  let first = words.findIndex((w) => w[0].start >= from)
+  if (first < 0) first = words.length
+  let end = first
+  while (end < words.length && words[end][0].start < to) end++
+  if (first < end && bare(before) && bare(spelled(words[first])) === bare(before)) first++
+  const chars = (some: ParakeetToken[][]) => some.reduce((n, w) => n + spelled(w).length, 0)
+  return { tokens: words.slice(first, end).flat(), skipped: chars(words.slice(0, first)), length: chars(words.slice(first, end)) }
+}
+
+/** `length` characters of `text` after the first `skipped`, spaces not counted and kept as they were */
+export function textSpan(text: string, skipped: number, length: number): string {
+  const at = [...text.matchAll(/\S/g)].map((m) => m.index!)
+  return length ? text.slice(at[skipped] ?? text.length, (at[skipped + length - 1] ?? text.length - 1) + 1) : ''
 }

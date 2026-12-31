@@ -6,7 +6,7 @@ import { tokens } from './echo'
 import { joinSaid, unspaced } from '../../shared/said'
 import { isPromptEcho, isSilenceGuess, isSubtitleCredit, withoutPromptLabel } from './hallucination'
 import { isPhantom, lineLevel } from './phantom'
-import { garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, parakeetPasses, parakeetSegments, shortAndUnsure, type HeardSegment, type ParakeetToken } from './parakeet'
+import { garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, ownTokens, parakeetReads, textSpan, parakeetSegments, shortAndUnsure, type HeardSegment, type ParakeetToken } from './parakeet'
 import { codeOf, cohereFirst, engineFor, type Engine } from './routes'
 
 /** What a chunk turns into: lines on meeting time. The meeting and the speaker are added where they are saved. */
@@ -210,11 +210,15 @@ export function createParakeetReader(t: Target, o: { signal?: AbortSignal; fetch
   return async (c, opt) => {
     const tokens: ParakeetToken[] = []
     const said: string[] = []
-    for (const pass of parakeetPasses(c.samples)) {
-      const body = (await post(t, pass.samples, {}, { ...o, timed: !opt?.partial, name: 'parakeet-server' })) as { tokens?: ParakeetToken[]; text?: string }
-      said.push(String(body.text ?? ''))
-      const at = pass.offset / 16000
-      for (const k of body.tokens ?? []) tokens.push({ text: String(k.text ?? ''), start: at + Number(k.start), end: at + Number(k.end), logprob: Number(k.logprob) })
+    const reads = parakeetReads(c.samples)
+    for (const read of reads) {
+      const body = (await post(t, read.samples, {}, { ...o, timed: !opt?.partial, name: 'parakeet-server' })) as { tokens?: ParakeetToken[]; text?: string }
+      const at = read.offset / 16000
+      const heard = (body.tokens ?? []).map((k) => ({ text: String(k.text ?? ''), start: at + Number(k.start), end: at + Number(k.end), logprob: Number(k.logprob) }))
+      if (reads.length === 1) { said.push(String(body.text ?? '')); tokens.push(...heard); continue }
+      const own = ownTokens(heard, read.from / 16000, read.to / 16000, parakeetSegments(tokens).at(-1)?.words?.at(-1)?.word ?? '')
+      said.push(textSpan(String(body.text ?? ''), own.skipped, own.length))
+      tokens.push(...own.tokens)
     }
     const lines = linesOf(c, parakeetSegments(tokens), '')
     // tokens a second of clear speech where that is known: a chunk is cut at pauses of 1 s, so a slow talker's shorter pauses are in it

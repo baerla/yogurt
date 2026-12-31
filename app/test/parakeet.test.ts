@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asrKillSwitch, garbageSignal, garbageWatch, GARBAGE_CHUNKS, judgeable, shortAndUnsure, PARAKEET_LANGUAGES, PARAKEET_MAX_PASS_S, parakeetCovers, needsWhisper, parakeetPasses, parakeetSegments, type ParakeetToken } from '../src/main/asr/parakeet'
+import { asrKillSwitch, garbageSignal, garbageWatch, GARBAGE_CHUNKS, judgeable, shortAndUnsure, PARAKEET_LANGUAGES, PARAKEET_MAX_PASS_S, parakeetCovers, needsWhisper, ownTokens, parakeetPasses, parakeetReads, parakeetSegments, textSpan, type ParakeetToken } from '../src/main/asr/parakeet'
 import { engineFor } from '../src/main/asr/routes'
 import { wholeSegments } from '../src/main/asr/transcribe'
 import { chunker, type Chunk } from '../src/main/asr/chunker'
@@ -194,5 +194,41 @@ describe('the bigger whisper next to Parakeet', () => {
     expect(needsWhisper('ja', 'en-US')).toBe(true)
     expect(needsWhisper('multi', 'en-US')).toBe(false)
     expect(needsWhisper('multi', 'ja-JP')).toBe(true)
+  })
+})
+
+describe('a long take, read in overlapping parts', () => {
+  const t = (text: string, start: number): ParakeetToken => ({ text, start, end: start + 0.2, logprob: -0.01 })
+
+  it('is one read up to 15 s', () => {
+    expect(parakeetReads(new Float32Array(15 * 16000))).toMatchObject([{ offset: 0, from: 0, to: Infinity }])
+  })
+  it('hears 2 s either side of each part, in reads of 15 s at most, and the parts leave no gap', () => {
+    for (const seconds of [15.1, 30, 47, 600]) {
+      const samples = new Float32Array(Math.round(seconds * 16000))
+      const reads = parakeetReads(samples)
+      expect(reads[0].from).toBe(0)
+      expect(reads.at(-1)!.to).toBe(Infinity)
+      reads.forEach((r, i) => {
+        expect(r.samples.length).toBeLessThanOrEqual(15 * 16000)
+        expect(r.offset).toBe(Math.max(0, r.from - 2 * 16000))
+        if (i) expect(r.from).toBe(reads[i - 1].to)
+      })
+    }
+  })
+  it('keeps the words that begin in its part, whole', () => {
+    const tokens = [t('▁not', 0.5), t('▁fin', 1.9), t('ished', 2.1), t('▁yet', 2.5), t('.', 2.7), t('▁Then', 9)]
+    expect(ownTokens(tokens, 1, 5, 'is').tokens.map((x) => x.text)).toEqual(['▁fin', 'ished', '▁yet', '.'])
+  })
+  it('drops a first word that only repeats the last one kept', () => {
+    const tokens = [t('▁the', 2.01), t('▁features', 2.4)]
+    expect(ownTokens(tokens, 2, 5, ' The,').tokens.map((x) => x.text)).toEqual(['▁features'])
+    expect(ownTokens(tokens, 2, 5, 'of').tokens).toHaveLength(2)
+  })
+  it("takes the same words from the read's own text, with its spacing", () => {
+    const text = 'Meet at 10 then go.'
+    const own = ownTokens([t('▁Meet', 0), t('▁at', 1), t('10', 1.5), t('▁then', 3), t('▁go', 4), t('.', 4.2)], 0.5, 3.5, '')
+    expect(textSpan(text, own.skipped, own.length)).toBe('at 10 then')
+    expect(textSpan(text, 0, 0)).toBe('')
   })
 })
